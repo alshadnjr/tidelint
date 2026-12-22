@@ -1,0 +1,110 @@
+/* Single source of truth for all Tidelint colors.
+ * Zero hardcoded hex, rgb(), or hsl() values are permitted outside this file.
+ */
+
+:root,
+[data-theme="light"] {
+  --bg-page: #f0f9ff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e0f2fe;
+
+  --brand: #38bdf8;
+  --brand-strong: #0ea5e9;
+  --brand-soft: #7dd3fc;
+  --brand-ink: #0369a1;
+
+  --text: #0b2033;
+  --text-muted: #4a6176;
+  --text-on-brand: #0b2033;
+
+  --border: #bae6fd;
+  --border-strong: #7dd3fc;
+  --border-control: #0284c7;
+  --btn-primary-border: #0b2033;
+  --mark-bg: #0b2033;
+  --mark-fg: #ffffff;
+
+  /* Muted semantic status pairs (always paired with icon + label) */
+  --err-fg: #b42318;
+  --err-bg: #fef3f2;
+  --err-bd: #b42318;
+
+  --warn-fg: #92400e;
+  --warn-bg: #fffbeb;
+  --warn-bd: #92400e;
+
+  --ok-fg: #166534;
+  --ok-bg: #f0fdf4;
+  --ok-bd: #166534;
+
+  --info-fg: #0369a1;
+  --info-bg: #e0f2fe;
+  --info-bd: #0369a1;
+
+  --backdrop: rgb(11 22 32 / 0.55);
+
+  /* Approved glass primary button tokens (ONLY on sky-blue bands, max 2/screen) */
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-bg-hover: rgb(255 255 255 / 0.75);
+  --glass-border: rgb(255 255 255 / 0.8);
+  --glass-blur: 12px;
+
+  /* Motion tokens */
+  --motion-press: 120ms;
+  --motion-hover: 180ms;
+  --motion-reveal: 240ms;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0b1620;
+  --bg-surface: #112231;
+  --bg-subtle: #16293b;
+
+  --brand: #38bdf8;
+  --brand-strong: #0ea5e9;
+  --brand-soft: #7dd3fc;
+  --brand-ink: #7dd3fc;
+
+  --text: #e6f1f8;
+  --text-muted: #9db4c6;
+  --text-on-brand: #0b2033;
+
+  --border: #1f3548;
+  --border-strong: #38bdf8;
+  --border-control: #7dd3fc;
+  --btn-primary-border: #7dd3fc;
+  --mark-bg: #0b2033;
+  --mark-fg: #ffffff;
+
+  /* Muted dark semantic status pairs (WCAG >= 4.5:1) */
+  --err-fg: #fca5a5;
+  --err-bg: #2f1418;
+  --err-bd: #fca5a5;
+
+  --warn-fg: #fcd34d;
+  --warn-bg: #2b210b;
+  --warn-bd: #fcd34d;
+
+  --ok-fg: #86efac;
+  --ok-bg: #0e2a1e;
+  --ok-bd: #86efac;
+
+  --info-fg: #7dd3fc;
+  --info-bg: #16293b;
+  --info-bd: #7dd3fc;
+
+  --backdrop: rgb(11 22 32 / 0.72);
+
+  /* Approved glass primary button tokens (ONLY on sky-blue bands, max 2/screen) */
+  --glass-bg: rgb(255 255 255 / 0.55);
+  --glass-bg-hover: rgb(255 255 255 / 0.75);
+  --glass-border: rgb(255 255 255 / 0.8);
+  --glass-blur: 12px;
+
+  /* Motion tokens */
+  --motion-press: 120ms;
+  --motion-hover: 180ms;
+  --motion-reveal: 240ms;
+  color-scheme: dark;
+}

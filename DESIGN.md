@@ -47,7 +47,15 @@ Programmatically verified with [`scripts/check_contrast.py`](scripts/check_contr
 | `--tl-warn-fg` / `-bg` | `#FCD34D` / `#2B210B` | Warning | **10.99:1** |
 | `--tl-err-fg` / `-bg` | `#FCA5A5` / `#2F1418` | Error / PII | **8.97:1** |
 
-*Rule:* Zero gradients (`linear-gradient`/`radial-gradient`), zero shadows (`box-shadow`/`drop-shadow`), zero rainbow palettes. Depth comes solely from `--tl-bg` vs `--tl-surface` vs solid sky bands and `1px` borders. Focus rings use `outline: 2px solid var(--tl-accent); outline-offset: 2px` on base surfaces and `outline: 2px solid #0B2033` inside sky bands.
+*Rule:* Zero gradients (`linear-gradient`/`radial-gradient`), zero shadows (`box-shadow`/`drop-shadow`), zero rainbow palettes. Depth comes solely from `--bg-page` vs `--bg-surface` vs solid sky bands and `1px` borders. Focus rings use `outline: 2px solid var(--brand-ink); outline-offset: 2px` on base surfaces and `outline: 2px solid var(--text-on-brand)` inside sky bands. Single source of truth: [`web/src/tokens.css`](web/src/tokens.css), mapped in Tailwind `@theme inline` inside [`web/src/index.css`](web/src/index.css).
+
+### Approved Exception: Glass Primary Button (Sky-Blue Bands Only)
+- **Allowed scope:** ONLY on solid sky-blue bands (landing hero, header, CTA strip), **at most 2 per screen**. Never inside the data grid or workspace panes.
+- **Tokens:** fill `var(--glass-bg)` (`rgb(255 255 255 / 0.55)`), hover `var(--glass-bg-hover)` (`rgb(255 255 255 / 0.75)`), border `1px solid var(--glass-border)` (`rgb(255 255 255 / 0.8)`), `backdrop-filter: blur(12px)`, navy `#0B2033` text, **no shadow, no gradient**, solid `#FFFFFF` fallback when `backdrop-filter` is unsupported.
+- **Contrast (verified in [`scripts/check_contrast.py`](scripts/check_contrast.py), 62/62 pass):** navy on 55% glass over `brand` `#38BDF8` = **11.65:1** (`75%` hover = **13.59:1**); over `brand-soft` `#7DD3FC` = **13.13:1**; over `brand-strong` `#0EA5E9` = **10.39:1**.
+- **Motion:** hover `180ms ease-out` (fill 55% -> 75% + `translateY(-1px)`), press `120ms` (`scale(0.98)`), instant focus ring, page reveal `240ms` (`fade` + `8px` slide), quiet horizontal progress bar for loading. `prefers-reduced-motion: reduce` disables movement and snaps state changes (`0.001ms`).
+
+**Figma design system:** [`Tidelint UI`](https://www.figma.com/design/9Lcla7TWsVRnfmGpUKoSie) (Light/Dark variables, `Button / Glass Primary` + `Button / Standard`, 15 core components, Motion Spec, 1440px & 390px screens). Code remains the source of truth.
 
 ---
 
@@ -112,7 +120,19 @@ Every screen implements all 5 states explicitly:
 
 ---
 
-## 6. Reference Patterns Mapping
+## 6. Reference Patterns & 10-Line Principles Summary
+
+**Principles distilled from requested references (principles only — zero copied assets, text, code, or logos):**
+1. Blue evokes operational trust and calm reliability when paired with generous white breathing room (`lapa.ninja/color/blue/page/2`).
+2. Full-width solid color hero bands clarify hierarchy immediately above the fold without needing decorative gradients (`lapa.ninja`).
+3. Developer-facing landing pages put real interactive outputs and copyable CLI commands directly below the promise (`saasframe.io` DX patterns).
+4. Dual CTAs serve two evaluator mindsets side by side: open the working tool immediately or test a safe sample (`saasframe.io`).
+5. Quiet, single-row copy-to-clipboard blocks show respect for technical staff time (`saasframe.io`).
+6. Dense UI elements stay scannable through consistent 1px borders, tabular monospace metrics, and minimal chrome (`dribbble.com` UI elements).
+7. Every status indicator combines an icon, explicit label, and muted fill so meaning never depends on color alone (`dribbble.com`).
+8. Translucent frosted buttons work cleanly when restrained to a thin 1px white edge, `blur(12px)`, and solid high-contrast text (`webflow` glass-style).
+9. Zero-shadow glass avoids muddiness; responsive feedback comes from opacity shift (`55% -> 75%`) and a crisp `1px` lift (`webflow` glass-style).
+10. Restrict glass strictly to colored bands (max 2 per screen) with a solid fallback and reduced-motion respect so performance and legibility hold.
 
 | Area | Reference | Pattern Applied |
 |---|---|---|

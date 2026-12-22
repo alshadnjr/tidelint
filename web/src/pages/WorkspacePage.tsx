@@ -511,74 +511,78 @@ export function WorkspacePage({
   // Start screen when no file is loaded
   if (!table) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-12 md:py-20 space-y-6">
-        <div className="space-y-2 text-center">
-          <h1 className="text-[28px] font-semibold tracking-tight">Open a file to clean</h1>
-          <p className="text-sm" style={{ color: "var(--tl-text-muted)" }}>
-            CSV, TSV, and JSON preview locally in your browser via a Web Worker. Excel (.xlsx) is processed on this server, never stored.
-          </p>
-        </div>
+      <div>
+        <section className="tl-band w-full" style={{ borderBottom: "1px solid var(--text-on-brand)" }}>
+          <div className="mx-auto max-w-2xl px-4 py-8 md:py-10 text-center space-y-2">
+            <h1 className="text-[28px] font-bold tracking-tight" style={{ color: "var(--text-on-brand)" }}>Open a file to clean</h1>
+            <p className="text-sm" style={{ color: "var(--text-on-brand)" }}>
+              CSV, TSV, and JSON preview locally in your browser via a Web Worker. Excel (.xlsx) is processed on this server, never stored.
+            </p>
+          </div>
+        </section>
 
-        <div
-          onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
-          onDragLeave={() => setIsDragOver(false)}
-          onDrop={(e) => {
-            e.preventDefault();
-            setIsDragOver(false);
-            const f = e.dataTransfer.files?.[0];
-            if (f) void handleFile(f);
-          }}
-          className="tl-card flex flex-col items-center justify-center p-10 text-center cursor-pointer"
-          style={{
-            minHeight: 240,
-            borderStyle: "dashed",
-            borderWidth: 1,
-            borderColor: isDragOver ? "var(--tl-accent)" : "var(--tl-border-input)",
-            backgroundColor: isDragOver ? "var(--tl-chip-bg)" : "var(--tl-surface)",
-          }}
-          onClick={() => fileInputRef.current?.click()}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
-        >
-          <UploadSimple size={32} style={{ color: "var(--tl-accent)" }} aria-hidden="true" />
-          <p className="mt-3 text-base font-medium">Drop a CSV, TSV, Excel (.xlsx), or JSON file</p>
-          <p className="mt-1 text-xs font-mono" style={{ color: "var(--tl-text-muted)" }}>
-            Up to 100 MB · Accepted: .csv .tsv .xlsx .json .jsonl
-          </p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept={ACCEPTED.join(",")}
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
+        <div className="mx-auto max-w-2xl px-4 py-10 md:py-14 space-y-6">
+          <div
+            onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
+            onDragLeave={() => setIsDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragOver(false);
+              const f = e.dataTransfer.files?.[0];
               if (f) void handleFile(f);
-              e.target.value = "";
             }}
-          />
-        </div>
-
-        <div className="flex justify-center">
-          <button type="button" onClick={() => void loadSample()} className="tl-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm cursor-pointer">
-            <Play size={15} weight="bold" aria-hidden="true" />
-            <span>Try a sample file (synthetic data)</span>
-          </button>
-        </div>
-
-        {loadingMsg && (
-          <div className="tl-card p-4 space-y-2" role="status" aria-live="polite">
-            <div className="text-sm font-medium">{loadingMsg}</div>
-            <div className="tl-progress-bar" />
+            className="tl-card flex flex-col items-center justify-center p-10 text-center cursor-pointer"
+            style={{
+              minHeight: 240,
+              borderStyle: "dashed",
+              borderWidth: 1,
+              borderColor: isDragOver ? "var(--brand-ink)" : "var(--border-control)",
+              backgroundColor: isDragOver ? "var(--bg-subtle)" : "var(--bg-surface)",
+            }}
+            onClick={() => fileInputRef.current?.click()}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInputRef.current?.click(); } }}
+          >
+            <UploadSimple size={32} style={{ color: "var(--brand-ink)" }} aria-hidden="true" />
+            <p className="mt-3 text-base font-medium">Drop a CSV, TSV, Excel (.xlsx), or JSON file</p>
+            <p className="mt-1 text-xs font-mono" style={{ color: "var(--text-muted)" }}>
+              Up to 100 MB · Accepted: .csv .tsv .xlsx .json .jsonl
+            </p>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept={ACCEPTED.join(",")}
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void handleFile(f);
+                e.target.value = "";
+              }}
+            />
           </div>
-        )}
 
-        {errorMsg && (
-          <div className="flex items-start gap-2.5 p-3.5 text-sm" role="alert" style={{ backgroundColor: "var(--tl-err-bg)", color: "var(--tl-err-fg)", border: "1px solid var(--tl-err-bd)", borderRadius: 4 }}>
-            <WarningCircle size={18} className="shrink-0 mt-0.5" weight="bold" aria-hidden="true" />
-            <div>{errorMsg}</div>
+          <div className="flex justify-center">
+            <button type="button" onClick={() => void loadSample()} className="tl-btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-sm cursor-pointer">
+              <Play size={15} weight="bold" aria-hidden="true" />
+              <span>Try a sample file (synthetic data)</span>
+            </button>
           </div>
-        )}
+
+          {loadingMsg && (
+            <div className="tl-card p-4 space-y-2" role="status" aria-live="polite">
+              <div className="text-sm font-medium">{loadingMsg}</div>
+              <div className="tl-progress-bar" />
+            </div>
+          )}
+
+          {errorMsg && (
+            <div className="flex items-start gap-2.5 p-3.5 text-sm" role="alert" style={{ backgroundColor: "var(--err-bg)", color: "var(--err-fg)", border: "1px solid var(--err-bd)", borderRadius: 4 }}>
+              <WarningCircle size={18} className="shrink-0 mt-0.5" weight="bold" aria-hidden="true" />
+              <div>{errorMsg}</div>
+            </div>
+          )}
+        </div>
       </div>
     );
   }
@@ -588,20 +592,20 @@ export function WorkspacePage({
       {/* Workspace Toolbar */}
       <div
         className="flex flex-wrap items-center justify-between gap-2 px-3 md:px-4 py-2"
-        style={{ backgroundColor: "var(--tl-surface)", borderBottom: "1px solid var(--tl-border)" }}
+        style={{ backgroundColor: "var(--bg-surface)", borderBottom: "1px solid var(--border)" }}
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <span className="font-mono text-xs md:text-sm font-medium truncate max-w-[200px]">{table.filename}</span>
           {table.isSample && <StatusBadge tone="info" label="Sample data" />}
-          <span className="font-mono text-xs" style={{ color: "var(--tl-text-muted)" }}>
+          <span className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
             {table.rows.length.toLocaleString()} rows · {table.columns.length} cols
             {lastDurationMs !== null ? ` · ${lastDurationMs}ms` : ""}
           </span>
           <button
             type="button"
             onClick={() => { setTable(null); setOriginalRows(null); setProblems([]); setHistory([]); setRedoStack([]); setSourceFile(null); setSuccessMsg(""); }}
-            className="text-xs px-2 py-1 cursor-pointer"
-            style={{ color: "var(--tl-accent)", border: "1px solid var(--tl-border)", borderRadius: 2 }}
+            className="text-xs font-medium px-2 py-1 cursor-pointer"
+            style={{ color: "var(--brand-ink)", border: "1px solid var(--border-control)", backgroundColor: "var(--bg-surface)", borderRadius: 2 }}
           >
             New file
           </button>
@@ -649,19 +653,19 @@ export function WorkspacePage({
             </div>
           )}
           {errorMsg && (
-            <div className="flex items-center gap-2 px-3 py-2 text-xs" role="alert" style={{ backgroundColor: "var(--tl-err-bg)", color: "var(--tl-err-fg)", border: "1px solid var(--tl-err-bd)", borderRadius: 2 }}>
+            <div className="flex items-center gap-2 px-3 py-2 text-xs" role="alert" style={{ backgroundColor: "var(--err-bg)", color: "var(--err-fg)", border: "1px solid var(--err-bd)", borderRadius: 2 }}>
               <WarningCircle size={14} weight="bold" />
               <span>{errorMsg}</span>
             </div>
           )}
           {successMsg && (
-            <div className="flex items-center gap-2 px-3 py-2 text-xs" role="status" style={{ backgroundColor: "var(--tl-ok-bg)", color: "var(--tl-ok-fg)", border: "1px solid var(--tl-ok-bd)", borderRadius: 2 }}>
+            <div className="flex items-center gap-2 px-3 py-2 text-xs" role="status" style={{ backgroundColor: "var(--ok-bg)", color: "var(--ok-fg)", border: "1px solid var(--ok-bd)", borderRadius: 2 }}>
               <CheckCircle size={14} weight="bold" />
               <span>{successMsg}</span>
             </div>
           )}
           {table.warnings.length > 0 && (
-            <div className="flex items-start gap-2 px-3 py-2 text-xs" style={{ backgroundColor: "var(--tl-warn-bg)", color: "var(--tl-warn-fg)", border: "1px solid var(--tl-warn-bd)", borderRadius: 2 }}>
+            <div className="flex items-start gap-2 px-3 py-2 text-xs" style={{ backgroundColor: "var(--warn-bg)", color: "var(--warn-fg)", border: "1px solid var(--warn-bd)", borderRadius: 2 }}>
               <Warning size={14} weight="bold" className="shrink-0 mt-0.5" />
               <span>{table.warnings.join(" ")}</span>
             </div>
@@ -670,20 +674,22 @@ export function WorkspacePage({
       )}
 
       {showHistory && (
-        <div className="mx-3 md:mx-4 mt-2 tl-card p-3 space-y-1.5 text-xs">
-          <div className="font-semibold">Change history ({history.length} step{history.length === 1 ? "" : "s"})</div>
-          {history.length === 0 ? (
-            <p style={{ color: "var(--tl-text-muted)" }}>No transforms applied yet.</p>
-          ) : (
-            <ul className="space-y-1">
-              {history.map((h, i) => (
-                <li key={h.id} className="flex items-center justify-between font-mono">
-                  <span>{i + 1}. {h.label} ({h.op})</span>
-                  <span style={{ color: "var(--tl-text-muted)" }}>{h.cellsChanged} cells · -{h.rowsRemoved} rows</span>
-                </li>
-              ))}
-            </ul>
-          )}
+        <div className="mx-3 md:mx-4 mt-2 tl-card overflow-hidden text-xs">
+          <div className="tl-pane-header px-3 py-2 font-semibold">Change history ({history.length} step{history.length === 1 ? "" : "s"})</div>
+          <div className="p-3 space-y-1.5">
+            {history.length === 0 ? (
+              <p style={{ color: "var(--text-muted)" }}>No transforms applied yet.</p>
+            ) : (
+              <ul className="space-y-1">
+                {history.map((h, i) => (
+                  <li key={h.id} className="flex items-center justify-between font-mono">
+                    <span>{i + 1}. {h.label} ({h.op})</span>
+                    <span style={{ color: "var(--text-muted)" }}>{h.cellsChanged} cells · -{h.rowsRemoved} rows</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       )}
 
@@ -698,9 +704,10 @@ export function WorkspacePage({
             onClick={() => setMobileTab(t)}
             className="flex-1 py-2 text-xs font-medium capitalize cursor-pointer"
             style={{
-              backgroundColor: mobileTab === t ? "var(--tl-band)" : "var(--tl-surface)",
-              color: mobileTab === t ? "var(--tl-on-band)" : "var(--tl-text-muted)",
-              border: `1px solid ${mobileTab === t ? "var(--tl-band-border)" : "var(--tl-border)"}`,
+              backgroundColor: mobileTab === t ? "var(--brand-soft)" : "var(--bg-surface)",
+              color: mobileTab === t ? "var(--text-on-brand)" : "var(--text-muted)",
+              border: `1px solid ${mobileTab === t ? "var(--text-on-brand)" : "var(--border)"}`,
+              borderBottom: mobileTab === t ? "2px solid var(--text-on-brand)" : "1px solid var(--border)",
               borderRadius: 4,
             }}
           >
@@ -714,14 +721,11 @@ export function WorkspacePage({
         {/* Left: Faceted problems rail */}
         <aside
           className={`${mobileTab === "problems" ? "block" : "hidden"} lg:block overflow-y-auto`}
-          style={{ backgroundColor: "var(--tl-surface)", borderRight: "1px solid var(--tl-border)", borderTop: "1px solid var(--tl-border)" }}
+          style={{ backgroundColor: "var(--bg-surface)", borderRight: "1px solid var(--border)", borderTop: "1px solid var(--border)" }}
           aria-label="Detected problems"
         >
-          <div
-            className="tl-band-soft flex items-center justify-between px-3 py-2.5"
-            style={{ borderBottom: "1px solid var(--tl-band-border)" }}
-          >
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--tl-on-band)" }}>
+          <div className="tl-pane-header flex items-center justify-between px-3 py-2.5">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text)" }}>
               Problems ({problems.length})
             </h2>
             {(severityFilter !== "all" || problemSearch) && (
@@ -729,7 +733,7 @@ export function WorkspacePage({
                 type="button"
                 onClick={() => { setSeverityFilter("all"); setProblemSearch(""); }}
                 className="text-xs font-medium px-2 py-0.5 cursor-pointer"
-                style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 2 }}
+                style={{ backgroundColor: "var(--bg-surface)", color: "var(--brand-ink)", border: "1px solid var(--border-control)", borderRadius: 2 }}
               >
                 Reset
               </button>
@@ -737,82 +741,85 @@ export function WorkspacePage({
           </div>
 
           <div className="p-3 space-y-3">
-          <input
-            type="search"
-            value={problemSearch}
-            onChange={(e) => setProblemSearch(e.target.value)}
-            placeholder="Filter problems..."
-            aria-label="Filter problems"
-            className="tl-input w-full text-xs"
-          />
+            <input
+              type="search"
+              value={problemSearch}
+              onChange={(e) => setProblemSearch(e.target.value)}
+              placeholder="Filter problems..."
+              aria-label="Filter problems"
+              className="tl-input w-full text-xs"
+            />
 
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Severity filter">
-            {(["all", "high", "medium", "low"] as const).map((sev) => (
-              <button
-                key={sev}
-                type="button"
-                onClick={() => setSeverityFilter(sev)}
-                aria-pressed={severityFilter === sev}
-                className="px-2 py-1 text-xs font-mono font-medium capitalize cursor-pointer"
-                style={{
-                  backgroundColor: severityFilter === sev ? "var(--tl-band)" : "var(--tl-bg)",
-                  color: severityFilter === sev ? "var(--tl-on-band)" : "var(--tl-text-muted)",
-                  border: `1px solid ${severityFilter === sev ? "var(--tl-band-border)" : "var(--tl-border)"}`,
-                  borderRadius: 2,
-                }}
-              >
-                {sev} ({sevCounts[sev]})
-              </button>
-            ))}
-          </div>
-
-          {filteredProblems.length === 0 ? (
-            <div className="p-4 text-center text-xs" style={{ backgroundColor: "var(--tl-ok-bg)", color: "var(--tl-ok-fg)", border: "1px solid var(--tl-ok-bd)", borderRadius: 4 }}>
-              <CheckCircle size={18} weight="bold" className="mx-auto mb-1" />
-              {problems.length === 0 ? "No problems detected. Ready to export." : "No problems match this filter."}
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Severity filter">
+              {(["all", "high", "medium", "low"] as const).map((sev) => (
+                <button
+                  key={sev}
+                  type="button"
+                  onClick={() => setSeverityFilter(sev)}
+                  aria-pressed={severityFilter === sev}
+                  className="px-2 py-1 text-xs font-mono font-medium capitalize cursor-pointer"
+                  style={{
+                    backgroundColor: severityFilter === sev ? "var(--brand-soft)" : "var(--bg-page)",
+                    color: severityFilter === sev ? "var(--text-on-brand)" : "var(--text-muted)",
+                    border: `1px solid ${severityFilter === sev ? "var(--text-on-brand)" : "var(--border)"}`,
+                    borderBottom: severityFilter === sev ? "2px solid var(--text-on-brand)" : "1px solid var(--border)",
+                    borderRadius: 2,
+                  }}
+                >
+                  {sev} ({sevCounts[sev]})
+                </button>
+              ))}
             </div>
-          ) : (
-            <ul className="space-y-1.5">
-              {filteredProblems.map((p) => {
-                const isActive = activeProblem?.id === p.id;
-                return (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      onClick={() => { setSelectedProblemId(p.id); setMobileTab("fix"); }}
-                      className="w-full text-left p-2.5 cursor-pointer space-y-1"
-                      style={{
-                        backgroundColor: isActive ? "var(--tl-band-soft)" : "var(--tl-bg)",
-                        border: `1px solid ${isActive ? "var(--tl-band-border)" : "var(--tl-border)"}`,
-                        borderRadius: 4,
-                      }}
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-semibold truncate" style={{ color: isActive ? "var(--tl-on-band)" : "var(--tl-text)" }}>
-                          {p.label}
-                        </span>
-                        <span className="font-mono text-xs font-semibold shrink-0" style={{ color: isActive ? "var(--tl-on-band)" : "var(--tl-text-muted)" }}>
-                          {p.count.toLocaleString()}
-                        </span>
-                      </div>
-                      <SeverityBadge severity={p.severity} />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+
+            {filteredProblems.length === 0 ? (
+              <div className="p-4 text-center text-xs" style={{ backgroundColor: "var(--ok-bg)", color: "var(--ok-fg)", border: "1px solid var(--ok-bd)", borderRadius: 4 }}>
+                <CheckCircle size={18} weight="bold" className="mx-auto mb-1" />
+                {problems.length === 0 ? "No problems detected. Ready to export." : "No problems match this filter."}
+              </div>
+            ) : (
+              <ul className="space-y-1.5">
+                {filteredProblems.map((p) => {
+                  const isActive = activeProblem?.id === p.id;
+                  return (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        onClick={() => { setSelectedProblemId(p.id); setMobileTab("fix"); }}
+                        className="w-full text-left p-2.5 cursor-pointer space-y-1"
+                        style={{
+                          backgroundColor: isActive ? "var(--brand-soft)" : "var(--bg-page)",
+                          border: `1px solid ${isActive ? "var(--text-on-brand)" : "var(--border)"}`,
+                          borderLeft: isActive ? "2px solid var(--text-on-brand)" : "1px solid var(--border)",
+                          borderBottom: isActive ? "2px solid var(--text-on-brand)" : "1px solid var(--border)",
+                          borderRadius: 4,
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-semibold truncate" style={{ color: isActive ? "var(--text-on-brand)" : "var(--text)" }}>
+                            {p.label}
+                          </span>
+                          <span className="font-mono text-xs font-semibold shrink-0" style={{ color: isActive ? "var(--text-on-brand)" : "var(--text-muted)" }}>
+                            {p.count.toLocaleString()}
+                          </span>
+                        </div>
+                        <SeverityBadge severity={p.severity} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </div>
         </aside>
 
         {/* Center: Virtualized data grid */}
         <main
           className={`${mobileTab === "data" ? "flex" : "hidden"} lg:flex flex-col gap-2 p-3 min-w-0`}
-          style={{ borderTop: "1px solid var(--tl-border)" }}
+          style={{ borderTop: "1px solid var(--border)" }}
         >
           <div className="flex items-center gap-2">
             <div className="relative flex-1 max-w-sm">
-              <MagnifyingGlass size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: "var(--tl-text-muted)" }} aria-hidden="true" />
+              <MagnifyingGlass size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: "var(--text-muted)" }} aria-hidden="true" />
               <input
                 type="search"
                 value={gridSearch}
@@ -822,7 +829,7 @@ export function WorkspacePage({
                 className="tl-input w-full pl-8 text-xs"
               />
             </div>
-            <span className="font-mono text-xs hidden sm:inline" style={{ color: "var(--tl-text-muted)" }}>
+            <span className="font-mono text-xs hidden sm:inline" style={{ color: "var(--text-muted)" }}>
               Row {activeRow + 1} / {table.rows.length.toLocaleString()} (j/k to move)
             </span>
           </div>
@@ -844,84 +851,89 @@ export function WorkspacePage({
 
         {/* Right: Problem details & 5 sample diffs */}
         <aside
-          className={`${mobileTab === "fix" ? "block" : "hidden"} lg:block p-4 space-y-4 overflow-y-auto`}
-          style={{ backgroundColor: "var(--tl-surface)", borderLeft: "1px solid var(--tl-border)", borderTop: "1px solid var(--tl-border)" }}
+          className={`${mobileTab === "fix" ? "block" : "hidden"} lg:block overflow-y-auto`}
+          style={{ backgroundColor: "var(--bg-surface)", borderLeft: "1px solid var(--border)", borderTop: "1px solid var(--border)" }}
           aria-label="Problem inspector"
         >
-          {!activeProblem ? (
-            <div className="py-8 text-center text-sm space-y-1" style={{ color: "var(--tl-text-muted)" }}>
-              <CheckCircle size={24} className="mx-auto" style={{ color: "var(--tl-ok-fg)" }} />
-              <p className="font-medium" style={{ color: "var(--tl-text)" }}>All clear</p>
-              <p className="text-xs">No remaining problem selected. Export when ready.</p>
-            </div>
-          ) : (
-            <>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <SeverityBadge severity={activeProblem.severity} />
-                  <span className="font-mono text-xs" style={{ color: "var(--tl-text-muted)" }}>
-                    {activeProblem.count.toLocaleString()} affected
-                  </span>
-                </div>
-                <h2 className="text-lg font-semibold leading-snug">{activeProblem.label}</h2>
-                <p className="text-sm leading-relaxed" style={{ color: "var(--tl-text-muted)" }}>
-                  {activeProblem.description}
-                </p>
-                {activeProblem.columns.length > 0 && (
-                  <p className="font-mono text-xs" style={{ color: "var(--tl-text-muted)" }}>
-                    Columns: {activeProblem.columns.slice(0, 5).join(", ")}
-                    {activeProblem.columns.length > 5 ? ` +${activeProblem.columns.length - 5}` : ""}
-                  </p>
-                )}
+          <div className="tl-pane-header px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider">
+            Inspector
+          </div>
+          <div className="p-4 space-y-4">
+            {!activeProblem ? (
+              <div className="py-8 text-center text-sm space-y-1" style={{ color: "var(--text-muted)" }}>
+                <CheckCircle size={24} className="mx-auto" style={{ color: "var(--ok-fg)" }} />
+                <p className="font-medium" style={{ color: "var(--text)" }}>All clear</p>
+                <p className="text-xs">No remaining problem selected. Export when ready.</p>
               </div>
-
-              {activeProblem.suggested_op === "mask_pii" && (
-                <label className="block">
-                  <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Masking strategy</span>
-                  <select value={maskStrategy} onChange={(e) => setMaskStrategy(e.target.value as MaskStrategy)} className="tl-input w-full text-xs">
-                    <option value="partial">Partial (e.g. a***@example.com)</option>
-                    <option value="redact">Redact (e.g. [REDACTED:email])</option>
-                    <option value="hash">Deterministic hash (hash:...)</option>
-                  </select>
-                </label>
-              )}
-
-              {activeProblem.suggested_op === "fix_dates" && (
-                <label className="flex items-center gap-2 text-xs cursor-pointer">
-                  <input type="checkbox" checked={dayFirst} onChange={(e) => setDayFirst(e.target.checked)} />
-                  <span>Prefer DD/MM/YYYY for ambiguous dates</span>
-                </label>
-              )}
-
-              <div className="space-y-2">
-                <div className="font-mono text-xs font-medium uppercase tracking-wider" style={{ color: "var(--tl-text-muted)" }}>
-                  Preview ({activeProblem.samples.length} sample change{activeProblem.samples.length === 1 ? "" : "s"})
-                </div>
-                {activeProblem.samples.map((s, idx) => (
-                  <div key={`${s.row}-${s.column}-${idx}`} className="p-2.5 space-y-1" style={{ backgroundColor: "var(--tl-bg)", border: "1px solid var(--tl-border)", borderRadius: 2 }}>
-                    <div className="font-mono text-[11px]" style={{ color: "var(--tl-text-muted)" }}>
-                      Row {s.row} · {s.column}
-                    </div>
-                    <div className="font-mono text-xs break-all" style={{ color: "var(--tl-err-fg)" }}>
-                      {s.before}
-                    </div>
-                    <div className="font-mono text-xs break-all font-medium" style={{ color: "var(--tl-accent)" }}>
-                      -&gt; {s.after === "" ? "(empty)" : s.after}
-                    </div>
+            ) : (
+              <>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <SeverityBadge severity={activeProblem.severity} />
+                    <span className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
+                      {activeProblem.count.toLocaleString()} affected
+                    </span>
                   </div>
-                ))}
-              </div>
+                  <h2 className="text-lg font-semibold leading-snug">{activeProblem.label}</h2>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    {activeProblem.description}
+                  </p>
+                  {activeProblem.columns.length > 0 && (
+                    <p className="font-mono text-xs" style={{ color: "var(--text-muted)" }}>
+                      Columns: {activeProblem.columns.slice(0, 5).join(", ")}
+                      {activeProblem.columns.length > 5 ? ` +${activeProblem.columns.length - 5}` : ""}
+                    </p>
+                  )}
+                </div>
 
-              <button
-                type="button"
-                onClick={() => void applyProblemFix(activeProblem)}
-                disabled={Boolean(loadingMsg)}
-                className="tl-btn-primary w-full py-2.5 text-sm cursor-pointer"
-              >
-                Apply fix
-              </button>
-            </>
-          )}
+                {activeProblem.suggested_op === "mask_pii" && (
+                  <label className="block">
+                    <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Masking strategy</span>
+                    <select value={maskStrategy} onChange={(e) => setMaskStrategy(e.target.value as MaskStrategy)} className="tl-input w-full text-xs">
+                      <option value="partial">Partial (e.g. a***@example.com)</option>
+                      <option value="redact">Redact (e.g. [REDACTED:email])</option>
+                      <option value="hash">Deterministic hash (hash:...)</option>
+                    </select>
+                  </label>
+                )}
+
+                {activeProblem.suggested_op === "fix_dates" && (
+                  <label className="flex items-center gap-2 text-xs cursor-pointer">
+                    <input type="checkbox" checked={dayFirst} onChange={(e) => setDayFirst(e.target.checked)} />
+                    <span>Prefer DD/MM/YYYY for ambiguous dates</span>
+                  </label>
+                )}
+
+                <div className="space-y-2">
+                  <div className="font-mono text-xs font-medium uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                    Preview ({activeProblem.samples.length} sample change{activeProblem.samples.length === 1 ? "" : "s"})
+                  </div>
+                  {activeProblem.samples.map((s, idx) => (
+                    <div key={`${s.row}-${s.column}-${idx}`} className="p-2.5 space-y-1" style={{ backgroundColor: "var(--bg-page)", border: "1px solid var(--border)", borderRadius: 2 }}>
+                      <div className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
+                        Row {s.row} · {s.column}
+                      </div>
+                      <div className="font-mono text-xs break-all" style={{ color: "var(--err-fg)" }}>
+                        {s.before}
+                      </div>
+                      <div className="font-mono text-xs break-all font-medium" style={{ color: "var(--brand-ink)" }}>
+                        -&gt; {s.after === "" ? "(empty)" : s.after}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => void applyProblemFix(activeProblem)}
+                  disabled={Boolean(loadingMsg)}
+                  className="tl-btn-primary w-full py-2.5 text-sm cursor-pointer"
+                >
+                  Apply fix
+                </button>
+              </>
+            )}
+          </div>
         </aside>
       </div>
 

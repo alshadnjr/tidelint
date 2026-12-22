@@ -5,10 +5,10 @@ export type BadgeTone = "ok" | "warn" | "err" | "info";
 
 export function StatusBadge({ tone, label }: { tone: BadgeTone; label: string }) {
   const styles: Record<BadgeTone, { bg: string; fg: string; bd: string }> = {
-    ok: { bg: "var(--tl-ok-bg)", fg: "var(--tl-ok-fg)", bd: "var(--tl-ok-bd)" },
-    warn: { bg: "var(--tl-warn-bg)", fg: "var(--tl-warn-fg)", bd: "var(--tl-warn-bd)" },
-    err: { bg: "var(--tl-err-bg)", fg: "var(--tl-err-fg)", bd: "var(--tl-err-bd)" },
-    info: { bg: "var(--tl-info-bg)", fg: "var(--tl-info-fg)", bd: "var(--tl-info-bd)" },
+    ok: { bg: "var(--ok-bg)", fg: "var(--ok-fg)", bd: "var(--ok-bd)" },
+    warn: { bg: "var(--warn-bg)", fg: "var(--warn-fg)", bd: "var(--warn-bd)" },
+    err: { bg: "var(--err-bg)", fg: "var(--err-fg)", bd: "var(--err-bd)" },
+    info: { bg: "var(--info-bg)", fg: "var(--info-fg)", bd: "var(--info-bd)" },
   };
   const s = styles[tone];
   const Icon = tone === "ok" ? CheckCircle : tone === "warn" ? Warning : tone === "err" ? WarningCircle : Info;
@@ -28,7 +28,7 @@ export function SeverityBadge({ severity }: { severity: Severity }) {
     return (
       <span
         className="inline-flex items-center gap-1 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap"
-        style={{ backgroundColor: "var(--tl-err-bg)", color: "var(--tl-err-fg)", border: "1px solid var(--tl-err-bd)", borderRadius: 2 }}
+        style={{ backgroundColor: "var(--err-bg)", color: "var(--err-fg)", border: "1px solid var(--err-bd)", borderRadius: 2 }}
       >
         <ShieldWarning size={12} weight="bold" aria-hidden="true" />
         <span>High</span>

@@ -53,98 +53,127 @@ export function ApiDocsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 md:px-8 py-10 space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-[28px] font-semibold tracking-tight">API Docs</h1>
-        <p className="text-sm" style={{ color: "var(--tl-text-muted)" }}>
-          Loaded live from <code className="font-mono">/openapi.json</code> — zero invented endpoints, zero external CDNs.
-        </p>
+    <div>
+      <section className="tl-band w-full" style={{ borderBottom: "1px solid var(--text-on-brand)" }}>
+        <div className="mx-auto max-w-5xl px-4 md:px-8 py-8 space-y-1">
+          <h1 className="text-[28px] font-bold tracking-tight" style={{ color: "var(--text-on-brand)" }}>API Docs</h1>
+          <p className="text-sm" style={{ color: "var(--text-on-brand)" }}>
+            Loaded live from <code className="font-mono">/openapi.json</code> with zero invented endpoints and zero external CDNs.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl px-4 md:px-8 py-8 space-y-6">
+        {loading && (
+          <div className="tl-card p-5 space-y-3" role="status">
+            <p className="text-sm font-medium">Loading OpenAPI 3.1 specification...</p>
+            <div className="tl-progress-bar" />
+            <div className="tl-skeleton h-10 w-full" />
+            <div className="tl-skeleton h-10 w-3/4" />
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="tl-card p-5 space-y-3" role="alert" style={{ borderColor: "var(--err-bd)" }}>
+            <div className="flex items-start gap-2.5 text-sm" style={{ color: "var(--err-fg)" }}>
+              <WarningCircle size={18} weight="bold" className="shrink-0 mt-0.5" />
+              <div>
+                <div className="font-medium">Backend API unreachable</div>
+                <p className="text-xs mt-1">{error}. Start the FastAPI server on port 8000 (or run Docker) to inspect the live spec.</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => void load()} className="tl-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer">
+              <ArrowClockwise size={14} />
+              <span>Retry</span>
+            </button>
+          </div>
+        )}
+
+        {!loading && spec && (
+          <>
+            <div className="tl-card overflow-hidden">
+              <div className="tl-pane-header px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <StatusBadge tone="ok" label="Live OpenAPI" />
+                  <span className="font-mono text-xs font-medium">{spec.info.title} v{spec.info.version}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter endpoints..." aria-label="Filter endpoints" className="tl-input text-xs" />
+                  <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} aria-label="Filter by HTTP method" className="tl-input text-xs">
+                    <option value="ALL">All methods</option>
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="DELETE">DELETE</option>
+                  </select>
+                </div>
+              </div>
+
+              {endpoints.length === 0 ? (
+                <div className="p-8 text-center text-sm" style={{ color: "var(--text-muted)" }}>
+                  No endpoints match your filter.
+                </div>
+              ) : (
+                <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="API endpoints table">
+                  <table className="w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr style={{ backgroundColor: "var(--bg-subtle)", borderBottom: "1px solid var(--border)" }}>
+                        <th className="p-3 font-medium">Method</th>
+                        <th className="p-3 font-medium">Endpoint</th>
+                        <th className="p-3 font-medium">Summary</th>
+                        <th className="p-3 font-medium text-right">Snippet</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {endpoints.map((ep, idx) => {
+                        const key = `${ep.method}:${ep.path}`;
+                        return (
+                          <tr
+                            key={key}
+                            style={{
+                              backgroundColor: idx % 2 === 1 ? "var(--bg-page)" : "var(--bg-surface)",
+                              borderBottom: "1px solid var(--border)",
+                            }}
+                          >
+                            <td className="p-3 align-middle">
+                              <span
+                                className="font-mono text-xs font-semibold px-2 py-0.5 inline-block"
+                                style={{
+                                  backgroundColor: ep.method === "GET" ? "var(--info-bg)" : ep.method === "POST" ? "var(--ok-bg)" : "var(--err-bg)",
+                                  color: ep.method === "GET" ? "var(--info-fg)" : ep.method === "POST" ? "var(--ok-fg)" : "var(--err-fg)",
+                                  border: `1px solid ${ep.method === "GET" ? "var(--info-bd)" : ep.method === "POST" ? "var(--ok-bd)" : "var(--err-bd)"}`,
+                                  borderRadius: 2,
+                                }}
+                              >
+                                {ep.method}
+                              </span>
+                            </td>
+                            <td className="p-3 align-middle">
+                              <code className="font-mono text-xs md:text-sm font-medium break-all">{ep.path}</code>
+                            </td>
+                            <td className="p-3 align-middle text-xs" style={{ color: "var(--text-muted)" }}>
+                              {ep.summary}
+                            </td>
+                            <td className="p-3 align-middle text-right">
+                              <button
+                                type="button"
+                                onClick={() => void copyCurl(key, ep.method, ep.path)}
+                                className="tl-btn-secondary inline-flex items-center gap-1 px-2.5 py-1.5 text-xs shrink-0 cursor-pointer"
+                              >
+                                {copiedKey === key ? <Check size={13} /> : <Copy size={13} />}
+                                <span>{copiedKey === key ? "Copied" : "Copy curl"}</span>
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
-
-      {loading && (
-        <div className="tl-card p-5 space-y-2" role="status">
-          <p className="text-sm">Loading OpenAPI 3.1 specification...</p>
-          <div className="tl-progress-bar" />
-        </div>
-      )}
-
-      {!loading && error && (
-        <div className="tl-card p-5 space-y-3" role="alert" style={{ borderColor: "var(--tl-err-bd)" }}>
-          <div className="flex items-start gap-2.5 text-sm" style={{ color: "var(--tl-err-fg)" }}>
-            <WarningCircle size={18} weight="bold" className="shrink-0 mt-0.5" />
-            <div>
-              <div className="font-medium">Backend API unreachable</div>
-              <p className="text-xs mt-1">{error}. Start the FastAPI server on port 8000 (or run Docker) to inspect the live spec.</p>
-            </div>
-          </div>
-          <button type="button" onClick={() => void load()} className="tl-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs cursor-pointer">
-            <ArrowClockwise size={14} />
-            <span>Retry</span>
-          </button>
-        </div>
-      )}
-
-      {!loading && spec && (
-        <>
-          <div className="flex flex-wrap items-center justify-between gap-3 tl-card p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge tone="ok" label="Live OpenAPI" />
-              <span className="font-mono text-xs">{spec.info.title} v{spec.info.version}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Filter endpoints..." aria-label="Filter endpoints" className="tl-input text-xs" />
-              <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} aria-label="Filter by HTTP method" className="tl-input text-xs">
-                <option value="ALL">All methods</option>
-                <option value="GET">GET</option>
-                <option value="POST">POST</option>
-                <option value="DELETE">DELETE</option>
-              </select>
-            </div>
-          </div>
-
-          {endpoints.length === 0 ? (
-            <div className="tl-card p-8 text-center text-sm" style={{ color: "var(--tl-text-muted)" }}>
-              No endpoints match your filter.
-            </div>
-          ) : (
-            <div className="space-y-2.5">
-              {endpoints.map((ep) => {
-                const key = `${ep.method}:${ep.path}`;
-                return (
-                  <div key={key} className="tl-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className="font-mono text-xs font-semibold px-2 py-0.5"
-                          style={{
-                            backgroundColor: ep.method === "GET" ? "var(--tl-info-bg)" : ep.method === "POST" ? "var(--tl-ok-bg)" : "var(--tl-err-bg)",
-                            color: ep.method === "GET" ? "var(--tl-info-fg)" : ep.method === "POST" ? "var(--tl-ok-fg)" : "var(--tl-err-fg)",
-                            borderRadius: 2,
-                          }}
-                        >
-                          {ep.method}
-                        </span>
-                        <code className="font-mono text-sm font-medium break-all">{ep.path}</code>
-                      </div>
-                      <p className="text-xs" style={{ color: "var(--tl-text-muted)" }}>
-                        {ep.summary}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => void copyCurl(key, ep.method, ep.path)}
-                      className="tl-btn-secondary inline-flex items-center gap-1 px-2.5 py-1.5 text-xs shrink-0 cursor-pointer"
-                    >
-                      {copiedKey === key ? <Check size={13} /> : <Copy size={13} />}
-                      <span>{copiedKey === key ? "Copied" : "Copy curl"}</span>
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </>
-      )}
     </div>
   );
 }

@@ -46,46 +46,45 @@ export function ExportDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(11, 22, 32, 0.55)" }}
+      className="tl-modal-backdrop fixed inset-0 z-50 flex items-center justify-center px-4"
       role="dialog"
       aria-modal="true"
       aria-label="Export cleaned file"
       onClick={onClose}
     >
-      <div className="tl-card w-full max-w-md p-5 tl-reveal" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between pb-3" style={{ borderBottom: "1px solid var(--tl-border)" }}>
+      <div className="tl-card w-full max-w-md overflow-hidden tl-reveal" onClick={(e) => e.stopPropagation()}>
+        <div className="tl-pane-header flex items-center justify-between px-5 py-3">
           <h2 className="text-base font-semibold">Export cleaned file</h2>
           <button type="button" onClick={onClose} aria-label="Close export dialog" className="p-1 cursor-pointer">
             <X size={16} />
           </button>
         </div>
 
-        <div className="mt-4 space-y-3">
-          <div className="grid grid-cols-3 gap-2 p-2.5 text-center" style={{ backgroundColor: "var(--tl-bg)", border: "1px solid var(--tl-border)", borderRadius: 2 }}>
+        <div className="p-5 space-y-3">
+          <div className="grid grid-cols-3 gap-2 p-2.5 text-center" style={{ backgroundColor: "var(--bg-page)", border: "1px solid var(--border)", borderRadius: 2 }}>
             <div>
               <div className="font-mono text-base font-medium">{rowCount.toLocaleString()}</div>
-              <div className="text-xs" style={{ color: "var(--tl-text-muted)" }}>Rows out</div>
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>Rows out</div>
             </div>
             <div>
               <div className="font-mono text-base font-medium">{cellsChanged.toLocaleString()}</div>
-              <div className="text-xs" style={{ color: "var(--tl-text-muted)" }}>Cells fixed</div>
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>Cells fixed</div>
             </div>
             <div>
               <div className="font-mono text-base font-medium">{rowsRemoved.toLocaleString()}</div>
-              <div className="text-xs" style={{ color: "var(--tl-text-muted)" }}>Removed</div>
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>Removed</div>
             </div>
           </div>
 
           <label className="block">
-            <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Format</span>
+            <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Format</span>
             <select value={format} onChange={(e) => setFormat(e.target.value as FileFormat)} className="tl-input w-full">
               <option value="csv">CSV (.csv)</option>
               <option value="tsv">TSV (.tsv)</option>
               <option value="json">JSON (.json)</option>
               <option value="jsonl">JSONL (.jsonl)</option>
               <option value="xlsx" disabled={!hasSourceFile}>
-                Excel (.xlsx){hasSourceFile ? " — via server" : " — upload file to enable"}
+                Excel (.xlsx){hasSourceFile ? " (via server)" : " (upload file to enable)"}
               </option>
             </select>
           </label>
@@ -93,7 +92,7 @@ export function ExportDialog({
           {format === "csv" && (
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
-                <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Delimiter</span>
+                <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Delimiter</span>
                 <select value={delimiter} onChange={(e) => setDelimiter(e.target.value)} className="tl-input w-full">
                   <option value=",">Comma (,)</option>
                   <option value=";">Semicolon (;)</option>
@@ -101,7 +100,7 @@ export function ExportDialog({
                 </select>
               </label>
               <label className="block">
-                <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Encoding</span>
+                <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Encoding</span>
                 <select value={encoding} onChange={(e) => setEncoding(e.target.value)} className="tl-input w-full">
                   <option value="utf-8">UTF-8</option>
                   <option value="utf-8-sig">UTF-8 (Excel BOM)</option>
@@ -110,16 +109,16 @@ export function ExportDialog({
             </div>
           )}
 
-          <label className="flex items-start gap-2 p-2.5 cursor-pointer" style={{ backgroundColor: "var(--tl-ok-bg)", border: "1px solid var(--tl-ok-bd)", borderRadius: 2 }}>
+          <label className="flex items-start gap-2 p-2.5 cursor-pointer" style={{ backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-bd)", borderRadius: 2 }}>
             <input type="checkbox" checked={protect} onChange={(e) => setProtect(e.target.checked)} className="mt-0.5" />
-            <span className="text-xs" style={{ color: "var(--tl-ok-fg)" }}>
+            <span className="text-xs" style={{ color: "var(--ok-fg)" }}>
               <ShieldCheck size={13} weight="bold" className="inline mr-1" aria-hidden="true" />
               Protect against spreadsheet formula injection (prefixes cells starting with =, +, -, @ with &apos;)
             </span>
           </label>
 
           {error && (
-            <p className="text-xs p-2" style={{ backgroundColor: "var(--tl-err-bg)", color: "var(--tl-err-fg)", border: "1px solid var(--tl-err-bd)", borderRadius: 2 }}>
+            <p className="text-xs p-2" style={{ backgroundColor: "var(--err-bg)", color: "var(--err-fg)", border: "1px solid var(--err-bd)", borderRadius: 2 }}>
               {error}
             </p>
           )}
@@ -178,37 +177,45 @@ export function RecipeDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center px-4"
-      style={{ backgroundColor: "rgba(11, 22, 32, 0.55)" }}
+      className="tl-modal-backdrop fixed inset-0 z-50 flex items-center justify-center px-4"
       role="dialog"
       aria-modal="true"
       aria-label="Save as recipe"
       onClick={onClose}
     >
-      <div className="tl-card w-full max-w-xl p-5 tl-reveal" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between pb-3" style={{ borderBottom: "1px solid var(--tl-border)" }}>
+      <div className="tl-card w-full max-w-xl overflow-hidden tl-reveal" onClick={(e) => e.stopPropagation()}>
+        <div className="tl-pane-header flex items-center justify-between px-5 py-3">
           <h2 className="text-base font-semibold">Save as recipe</h2>
           <button type="button" onClick={onClose} aria-label="Close recipe dialog" className="p-1 cursor-pointer">
             <X size={16} />
           </button>
         </div>
 
-        <div className="mt-4 space-y-3">
+        <div className="p-5 space-y-3">
           <label className="block">
-            <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Recipe name</span>
+            <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Recipe name</span>
             <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="tl-input w-full" />
           </label>
           <label className="block">
-            <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>Description</span>
+            <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>Description</span>
             <input type="text" value={desc} onChange={(e) => setDesc(e.target.value)} className="tl-input w-full" />
           </label>
           <div>
-            <span className="text-xs font-medium block mb-1" style={{ color: "var(--tl-text-muted)" }}>
+            <span className="text-xs font-medium block mb-1" style={{ color: "var(--text-muted)" }}>
               Steps ({steps.length})
             </span>
             <div className="flex flex-wrap gap-1.5">
               {steps.map((s, i) => (
-                <span key={`${s.op}-${i}`} className="font-mono text-xs px-2 py-1" style={{ backgroundColor: "var(--tl-chip-bg)", color: "var(--tl-chip-text)", borderRadius: 2 }}>
+                <span
+                  key={`${s.op}-${i}`}
+                  className="font-mono text-xs px-2 py-1"
+                  style={{
+                    backgroundColor: "var(--bg-subtle)",
+                    color: "var(--text)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 2,
+                  }}
+                >
                   {i + 1}. {s.op}
                 </span>
               ))}
@@ -216,18 +223,18 @@ export function RecipeDialog({
           </div>
           <div>
             <div className="flex items-center justify-between mb-1">
-              <span className="text-xs font-medium" style={{ color: "var(--tl-text-muted)" }}>Equivalent curl command</span>
-              <button type="button" onClick={copyCurl} className="inline-flex items-center gap-1 text-xs font-medium cursor-pointer" style={{ color: "var(--tl-accent)" }}>
+              <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>Equivalent curl command</span>
+              <button type="button" onClick={copyCurl} className="inline-flex items-center gap-1 text-xs font-medium cursor-pointer" style={{ color: "var(--brand-ink)" }}>
                 {copied ? <Check size={13} /> : <Copy size={13} />}
                 <span>{copied ? "Copied" : "Copy curl"}</span>
               </button>
             </div>
-            <pre className="font-mono text-xs p-3 overflow-x-auto" style={{ backgroundColor: "var(--tl-bg)", border: "1px solid var(--tl-border)", borderRadius: 2 }}>
+            <pre className="tl-code-block font-mono text-xs p-3 overflow-x-auto">
               {curl}
             </pre>
           </div>
           {err && (
-            <p className="text-xs p-2" style={{ backgroundColor: "var(--tl-err-bg)", color: "var(--tl-err-fg)", border: "1px solid var(--tl-err-bd)", borderRadius: 2 }}>
+            <p className="text-xs p-2" style={{ backgroundColor: "var(--err-bg)", color: "var(--err-fg)", border: "1px solid var(--err-bd)", borderRadius: 2 }}>
               {err}
             </p>
           )}

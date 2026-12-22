@@ -72,11 +72,17 @@ export function VirtualDataGrid({
       header: () => <span className="font-mono">#</span>,
       accessorFn: (r) => r.idx + 1,
       size: 64,
-      cell: (info) => (
-        <span className="font-mono text-xs" style={{ color: "var(--tl-text-muted)" }}>
-          {info.getValue<number>()}
-        </span>
-      ),
+      cell: (info) => {
+        const isSelected = info.row.index === activeRowIndex;
+        return (
+          <span
+            className="font-mono text-xs flex items-center h-full px-2.5"
+            style={{ color: isSelected ? "var(--text-on-brand)" : "var(--text-muted)" }}
+          >
+            {info.getValue<number>()}
+          </span>
+        );
+      },
     };
     const dataCols = columns.map<ColumnDef<{ idx: number; cells: string[]; base?: string[] }>>((cname, ci) => ({
       id: `col_${ci}`,
@@ -84,6 +90,7 @@ export function VirtualDataGrid({
       accessorFn: (r) => r.cells[ci] ?? "",
       size: Math.max(140, Math.min(260, cname.length * 10 + 70)),
       cell: ({ row }) => {
+        const isSelected = row.index === activeRowIndex;
         const raw = row.original.cells[ci] ?? "";
         const prev = row.original.base?.[ci];
         const isChanged = prev !== undefined && prev !== raw;
@@ -95,32 +102,37 @@ export function VirtualDataGrid({
         let cellClass = "flex items-center gap-1.5 h-full px-2.5 truncate";
         if (formula) cellClass += " tl-cell-problem";
         else if (hasPii && !maskPii) cellClass += " tl-cell-warn";
-        else if (isChanged) cellClass += " tl-cell-changed";
+        else if (isChanged && !isSelected) cellClass += " tl-cell-changed";
+
+        const defaultTextColor = isSelected && !formula && !(hasPii && !maskPii) ? "var(--text-on-brand)" : undefined;
+        const lockColor = isSelected ? "var(--text-on-brand)" : "var(--brand-ink)";
 
         return (
-          <div className={cellClass} title={display || undefined}>
+          <div className={cellClass} title={display || undefined} style={{ color: defaultTextColor }}>
             {formula && (
-              <span className="shrink-0 inline-flex items-center" style={{ color: "var(--tl-err-fg)" }} title="Spreadsheet formula risk">
+              <span className="shrink-0 inline-flex items-center" style={{ color: "var(--err-fg)" }} title="Spreadsheet formula risk">
                 <Warning size={13} weight="bold" aria-label="Formula risk" />
               </span>
             )}
             {hasPii && maskPii && (
-              <span className="shrink-0 inline-flex items-center" style={{ color: "var(--tl-chip-text)" }} title="Personal data masked">
+              <span className="shrink-0 inline-flex items-center" style={{ color: lockColor }} title="Personal data masked">
                 <LockSimple size={12} weight="bold" aria-label="Masked personal data" />
               </span>
             )}
             {hasPii && !maskPii && (
-              <span className="shrink-0 inline-flex items-center" style={{ color: "var(--tl-warn-fg)" }} title="Unmasked personal data">
+              <span className="shrink-0 inline-flex items-center" style={{ color: "var(--warn-fg)" }} title="Unmasked personal data">
                 <ShieldWarning size={13} weight="bold" aria-label="Unmasked personal data" />
               </span>
             )}
-            <span className="truncate font-mono text-[13px]">{display || <span style={{ color: "var(--tl-text-muted)" }}>—</span>}</span>
+            <span className="truncate font-mono text-[13px]">
+              {display || <span style={{ color: isSelected ? "var(--text-on-brand)" : "var(--text-muted)" }}>-</span>}
+            </span>
           </div>
         );
       },
     }));
     return [rowNumCol, ...dataCols];
-  }, [columns, maskPii, maskStrategy, customPiiRegex]);
+  }, [columns, maskPii, maskStrategy, customPiiRegex, activeRowIndex]);
 
   const table = useReactTable({
     data: indexedRows,
@@ -154,10 +166,10 @@ export function VirtualDataGrid({
         className="tl-card flex flex-col items-center justify-center p-8 text-center"
         style={{ minHeight: Math.min(height, 240) }}
       >
-        <p className="text-sm font-medium" style={{ color: "var(--tl-text)" }}>
+        <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
           {changedOnly ? "No changed cells yet." : "No matching rows."}
         </p>
-        <p className="text-xs mt-1" style={{ color: "var(--tl-text-muted)" }}>
+        <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
           {changedOnly ? "Apply a fix from the right pane to inspect cell changes." : "Try clearing your search or filter."}
         </p>
       </div>
@@ -174,54 +186,59 @@ export function VirtualDataGrid({
       tabIndex={0}
     >
       <div role="grid" aria-label="Dataset preview" style={{ width: Math.max(totalWidth, 640), position: "relative" }}>
-        {/* Sticky header */}
+        {/* Sticky header row in bg-subtle */}
         <div role="rowgroup" className="sticky top-0 z-10">
-        <div
-          className="flex"
-          role="row"
-          style={{
-            backgroundColor: "var(--tl-surface-subtle)",
-            borderBottom: "1px solid var(--tl-border)",
-            height: 36,
-          }}
-        >
-          {table.getHeaderGroups().map((hg) =>
-            hg.headers.map((header) => {
-              const sorted = header.column.getIsSorted();
-              return (
-                <button
-                  key={header.id}
-                  type="button"
-                  role="columnheader"
-                  onClick={header.column.getToggleSortingHandler()}
-                  className="flex items-center justify-between gap-1 px-2.5 text-left text-xs font-medium shrink-0 select-none cursor-pointer"
-                  style={{
-                    width: header.getSize(),
-                    borderRight: "1px solid var(--tl-border)",
-                    color: "var(--tl-text)",
-                    backgroundColor: "transparent",
-                  }}
-                >
-                  <span className="truncate font-mono">
-                    {flexRender(header.column.columnDef.header, header.getContext())}
-                  </span>
-                  {header.id !== "_row_num" && (
-                    <span className="shrink-0" style={{ color: "var(--tl-text-muted)" }} aria-hidden="true">
-                      {sorted === "asc" ? <ArrowUp size={12} /> : sorted === "desc" ? <ArrowDown size={12} /> : <ArrowsDownUp size={12} />}
+          <div
+            className="flex"
+            role="row"
+            style={{
+              backgroundColor: "var(--bg-subtle)",
+              borderBottom: "1px solid var(--border)",
+              height: 36,
+            }}
+          >
+            {table.getHeaderGroups().map((hg) =>
+              hg.headers.map((header) => {
+                const sorted = header.column.getIsSorted();
+                return (
+                  <button
+                    key={header.id}
+                    type="button"
+                    role="columnheader"
+                    onClick={header.column.getToggleSortingHandler()}
+                    className="flex items-center justify-between gap-1 px-2.5 text-left text-xs font-medium shrink-0 select-none cursor-pointer"
+                    style={{
+                      width: header.getSize(),
+                      borderRight: "1px solid var(--border)",
+                      color: "var(--text)",
+                      backgroundColor: "transparent",
+                    }}
+                  >
+                    <span className="truncate font-mono">
+                      {flexRender(header.column.columnDef.header, header.getContext())}
                     </span>
-                  )}
-                </button>
-              );
-            }),
-          )}
-        </div>
+                    {header.id !== "_row_num" && (
+                      <span className="shrink-0" style={{ color: "var(--text-muted)" }} aria-hidden="true">
+                        {sorted === "asc" ? <ArrowUp size={12} /> : sorted === "desc" ? <ArrowDown size={12} /> : <ArrowsDownUp size={12} />}
+                      </span>
+                    )}
+                  </button>
+                );
+              }),
+            )}
+          </div>
         </div>
 
-        {/* Virtualized rows */}
+        {/* Virtualized rows: white / alternate bg-page / selected brand-soft + 2px navy bottom marker */}
         <div role="rowgroup" style={{ height: virtualizer.getTotalSize(), position: "relative" }}>
           {virtualizer.getVirtualItems().map((vRow) => {
             const row = tableRows[vRow.index];
             const isSelected = vRow.index === activeRowIndex;
+            const bg = isSelected
+              ? "var(--brand-soft)"
+              : vRow.index % 2 === 1
+                ? "var(--bg-page)"
+                : "var(--bg-surface)";
             return (
               <div
                 key={row.id}
@@ -233,18 +250,19 @@ export function VirtualDataGrid({
                   top: 0,
                   height: rowHeight,
                   transform: `translateY(${vRow.start}px)`,
-                  borderBottom: "1px solid var(--tl-border)",
-                  backgroundColor: isSelected ? "var(--tl-chip-bg)" : "var(--tl-surface)",
+                  borderBottom: isSelected ? "2px solid var(--text-on-brand)" : "1px solid var(--border)",
+                  backgroundColor: bg,
                 }}
               >
-                {row.getVisibleCells().map((cell) => (
+                {row.getVisibleCells().map((cell, ci) => (
                   <div
                     key={cell.id}
                     role="gridcell"
                     className="shrink-0 overflow-hidden"
                     style={{
                       width: cell.column.getSize(),
-                      borderRight: "1px solid var(--tl-border)",
+                      borderRight: "1px solid var(--border)",
+                      borderLeft: isSelected && ci === 0 ? "2px solid var(--text-on-brand)" : undefined,
                       height: rowHeight,
                     }}
                   >

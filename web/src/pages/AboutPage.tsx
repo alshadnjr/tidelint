@@ -1,5 +1,4 @@
-import { ArrowSquareOut, LockSimple } from "@phosphor-icons/react";
-import { StatusBadge } from "../components/StatusBadge";
+import { ArrowSquareOut, LockSimple, ShieldCheck } from "@phosphor-icons/react";
 
 const LIBRARIES = [
   ["React / React DOM", "MIT", "UI rendering"],
@@ -18,61 +17,82 @@ const LIBRARIES = [
 
 export function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 md:px-8 py-10 space-y-8">
-      <div className="space-y-2">
-        <StatusBadge tone="info" label="v0.1.0 · Open-source build" />
-        <h1 className="text-[28px] font-semibold tracking-tight">About Tidelint</h1>
-        <p className="text-sm leading-relaxed" style={{ color: "var(--tl-text-muted)" }}>
-          Tidelint is a self-hosted data toolbox for cleaning, deduplicating, validating, converting, and masking personal data in CSV, TSV, Excel, and JSON files—built for non-technical staff and the engineers who support them.
-        </p>
-      </div>
-
-      <div className="tl-card p-5 space-y-3">
-        <div className="flex items-center gap-2 font-semibold text-base">
-          <LockSimple size={18} style={{ color: "var(--tl-accent)" }} aria-hidden="true" />
-          <span>Privacy &amp; architecture honesty</span>
+    <div>
+      <section className="tl-band w-full" style={{ borderBottom: "1px solid var(--text-on-brand)" }}>
+        <div className="mx-auto max-w-4xl px-4 md:px-8 py-8 space-y-2">
+          <span
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium"
+            style={{
+              backgroundColor: "var(--mark-fg)",
+              color: "var(--text-on-brand)",
+              border: "1px solid var(--text-on-brand)",
+              borderRadius: 2,
+            }}
+          >
+            <ShieldCheck size={13} weight="bold" aria-hidden="true" />
+            <span>v0.1.0 · Open-source build</span>
+          </span>
+          <h1 className="text-[28px] font-bold tracking-tight" style={{ color: "var(--text-on-brand)" }}>About Tidelint</h1>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--text-on-brand)", maxWidth: "68ch" }}>
+            Tidelint is a self-hosted data toolbox for cleaning, deduplicating, validating, converting, and masking personal data in CSV, TSV, Excel, and JSON files for non-technical staff and the engineers who support them.
+          </p>
         </div>
-        <ul className="space-y-2 text-sm" style={{ color: "var(--tl-text-muted)" }}>
-          <li>CSV, TSV, JSON, and JSONL previews and transforms run locally inside your browser using a Web Worker.</li>
-          <li>Excel (.xlsx) inspection and conversion, plus REST API calls, run statelessly on this server in memory and are never written to disk by default.</li>
-          <li>Zero third-party trackers, zero analytics pixels, zero external fonts or CDNs.</li>
-          <li>Structured server logs record only metadata (request ID, route, status, duration ms)—never file contents or raw PII.</li>
-        </ul>
-      </div>
+      </section>
 
-      <div className="space-y-3">
-        <h2 className="text-lg font-semibold">Open-source library licenses</h2>
-        <div className="tl-card overflow-x-auto">
-          <table className="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr style={{ backgroundColor: "var(--tl-surface-subtle)", borderBottom: "1px solid var(--tl-border)" }}>
-                <th className="p-3 font-medium">Library</th>
-                <th className="p-3 font-medium">License</th>
-                <th className="p-3 font-medium">Purpose</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y" style={{ borderColor: "var(--tl-border)" }}>
-              {LIBRARIES.map(([name, lic, role]) => (
-                <tr key={name}>
-                  <td className="p-3 font-medium">{name}</td>
-                  <td className="p-3 font-mono text-xs">{lic}</td>
-                  <td className="p-3" style={{ color: "var(--tl-text-muted)" }}>{role}</td>
+      <div className="mx-auto max-w-4xl px-4 md:px-8 py-8 space-y-8">
+        <div className="tl-card overflow-hidden">
+          <div className="tl-pane-header px-5 py-3 flex items-center gap-2 font-semibold text-base">
+            <LockSimple size={18} style={{ color: "var(--brand-ink)" }} aria-hidden="true" />
+            <span>Privacy &amp; architecture honesty</span>
+          </div>
+          <ul className="p-5 space-y-2 text-sm" style={{ color: "var(--text-muted)" }}>
+            <li>CSV, TSV, JSON, and JSONL previews and transforms run locally inside your browser using a Web Worker.</li>
+            <li>Excel (.xlsx) inspection and conversion, plus REST API calls, run statelessly on this server in memory and are never written to disk by default.</li>
+            <li>Zero third-party trackers, zero analytics pixels, zero external fonts or CDNs.</li>
+            <li>Structured server logs record only metadata (request ID, route, status, duration ms), never file contents or raw PII.</li>
+          </ul>
+        </div>
+
+        <div className="space-y-3">
+          <h2 className="text-lg font-semibold">Open-source library licenses</h2>
+          <div className="tl-card overflow-x-auto" tabIndex={0} role="region" aria-label="Library licenses table">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr style={{ backgroundColor: "var(--bg-subtle)", borderBottom: "1px solid var(--border)" }}>
+                  <th className="p-3 font-medium">Library</th>
+                  <th className="p-3 font-medium">License</th>
+                  <th className="p-3 font-medium">Purpose</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {LIBRARIES.map(([name, lic, role], idx) => (
+                  <tr
+                    key={name}
+                    style={{
+                      backgroundColor: idx % 2 === 1 ? "var(--bg-page)" : "var(--bg-surface)",
+                      borderBottom: "1px solid var(--border)",
+                    }}
+                  >
+                    <td className="p-3 font-medium">{name}</td>
+                    <td className="p-3 font-mono text-xs">{lic}</td>
+                    <td className="p-3" style={{ color: "var(--text-muted)" }}>{role}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
 
-      <div className="flex flex-wrap gap-4 text-sm">
-        <a href="https://github.com/alshadnjr/tidelint" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1" style={{ color: "var(--tl-accent)" }}>
-          <span>GitHub repository</span>
-          <ArrowSquareOut size={14} />
-        </a>
-        <a href="https://github.com/sponsors/alshadnjr" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1" style={{ color: "var(--tl-accent)" }}>
-          <span>Sponsor development</span>
-          <ArrowSquareOut size={14} />
-        </a>
+        <div className="flex flex-wrap gap-4 text-sm font-medium">
+          <a href="https://github.com/alshadnjr/tidelint" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1" style={{ color: "var(--brand-ink)" }}>
+            <span>GitHub repository</span>
+            <ArrowSquareOut size={14} />
+          </a>
+          <a href="https://github.com/sponsors/alshadnjr" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1" style={{ color: "var(--brand-ink)" }}>
+            <span>Sponsor development</span>
+            <ArrowSquareOut size={14} />
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -27,10 +27,14 @@ export function TopBar({
   return (
     <header
       className="tl-band sticky top-0 z-30 w-full"
-      style={{ borderBottom: "1px solid var(--tl-band-border)" }}
+      style={{ borderBottom: "1px solid var(--text-on-brand)" }}
     >
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:px-6">
-        <NavLink to="/" className="flex items-center gap-2.5 text-base font-semibold" style={{ color: "var(--tl-on-band)" }}>
+        <NavLink
+          to="/"
+          className="flex items-center gap-2.5 text-base font-semibold"
+          style={{ color: "var(--text-on-brand)" }}
+        >
           <BrandMark size={24} />
           <span>Tidelint</span>
         </NavLink>
@@ -42,9 +46,12 @@ export function TopBar({
               to={item.to}
               className="px-3 py-1.5 text-sm font-medium"
               style={({ isActive }) => ({
-                color: "var(--tl-on-band)",
-                backgroundColor: isActive ? "#FFFFFF" : "transparent",
-                border: isActive ? "1px solid var(--tl-band-border)" : "1px solid transparent",
+                color: "var(--text-on-brand)",
+                backgroundColor: isActive ? "var(--brand-soft)" : "transparent",
+                borderTop: isActive ? "1px solid var(--text-on-brand)" : "1px solid transparent",
+                borderLeft: isActive ? "1px solid var(--text-on-brand)" : "1px solid transparent",
+                borderRight: isActive ? "1px solid var(--text-on-brand)" : "1px solid transparent",
+                borderBottom: isActive ? "2px solid var(--text-on-brand)" : "2px solid transparent",
                 borderRadius: 4,
               })}
             >
@@ -58,7 +65,12 @@ export function TopBar({
             type="button"
             onClick={onOpenPalette}
             className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-mono font-medium cursor-pointer"
-            style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 2 }}
+            style={{
+              backgroundColor: "var(--mark-fg)",
+              color: "var(--text-on-brand)",
+              border: "1px solid var(--text-on-brand)",
+              borderRadius: 2,
+            }}
             aria-label="Cmd+K: open command palette"
           >
             <Command size={13} aria-hidden="true" />
@@ -68,7 +80,12 @@ export function TopBar({
             type="button"
             onClick={onOpenShortcuts}
             className="hidden sm:inline-flex items-center justify-center h-8 w-8 cursor-pointer"
-            style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 4 }}
+            style={{
+              backgroundColor: "var(--mark-fg)",
+              color: "var(--text-on-brand)",
+              border: "1px solid var(--text-on-brand)",
+              borderRadius: 4,
+            }}
             aria-label="Keyboard shortcuts"
           >
             <Keyboard size={16} />
@@ -77,7 +94,12 @@ export function TopBar({
             type="button"
             onClick={onToggleTheme}
             className="inline-flex items-center justify-center h-8 w-8 cursor-pointer"
-            style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 4 }}
+            style={{
+              backgroundColor: "var(--mark-fg)",
+              color: "var(--text-on-brand)",
+              border: "1px solid var(--text-on-brand)",
+              borderRadius: 4,
+            }}
             aria-label={`Switch to ${effectiveTheme === "dark" ? "light" : "dark"} theme`}
           >
             {effectiveTheme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
@@ -86,7 +108,12 @@ export function TopBar({
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
             className="md:hidden inline-flex items-center justify-center h-8 w-8 cursor-pointer"
-            style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 4 }}
+            style={{
+              backgroundColor: "var(--mark-fg)",
+              color: "var(--text-on-brand)",
+              border: "1px solid var(--text-on-brand)",
+              borderRadius: 4,
+            }}
             aria-label="Toggle navigation menu"
             aria-expanded={menuOpen}
           >
@@ -98,7 +125,7 @@ export function TopBar({
       {menuOpen && (
         <nav
           className="md:hidden flex flex-col p-2 gap-1"
-          style={{ borderTop: "1px solid var(--tl-band-border)", backgroundColor: "var(--tl-band)" }}
+          style={{ borderTop: "1px solid var(--text-on-brand)", backgroundColor: "var(--brand)" }}
           aria-label="Mobile navigation"
         >
           {NAV_ITEMS.map((item) => (
@@ -108,9 +135,9 @@ export function TopBar({
               onClick={() => setMenuOpen(false)}
               className="px-3 py-2 text-sm font-medium"
               style={({ isActive }) => ({
-                color: "var(--tl-on-band)",
-                backgroundColor: isActive ? "#FFFFFF" : "transparent",
-                border: isActive ? "1px solid var(--tl-band-border)" : "1px solid transparent",
+                color: "var(--text-on-brand)",
+                backgroundColor: isActive ? "var(--brand-soft)" : "transparent",
+                borderLeft: isActive ? "2px solid var(--text-on-brand)" : "2px solid transparent",
                 borderRadius: 4,
               })}
             >
