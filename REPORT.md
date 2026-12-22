@@ -25,7 +25,7 @@
 
 | Check | Command | Result |
 |---|---|---|
-| WCAG 2.2 AA contrast | `python3 scripts/check_contrast.py` | **30 / 30 PASS** (text >= 4.5:1, focus/input >= 3.0:1, light & dark) |
+| WCAG 2.2 AA contrast | `python3 scripts/check_contrast.py` | **42 / 42 PASS** (`#0B2033` on `#38BDF8` = `7.73:1`, on `#7DD3FC` = `9.93:1`, on `#0EA5E9` = `5.97:1`; links/focus `#0369A1` on white = `5.93:1`; zero sky-blue text on white) |
 | Backend formatting | `.venv/bin/ruff format --check tidelint tests` | **PASS** (`11 files already formatted`) |
 | Backend lint | `.venv/bin/ruff check tidelint tests` | **PASS** (`All checks passed!`) |
 | Backend tests | `.venv/bin/pytest -v` | **PASS** (`20 passed, 1 warning in 0.60s`; `StarletteDeprecationWarning` on `httpx`/`TestClient`) |
@@ -81,7 +81,7 @@ Synthetic 100,000-row CSV (`8.32 MB`, 8 columns):
 
 | Operation | Measured Time | Notes |
 |---|---:|---|
-| Browser Web Worker parse + detect + virtualized render | **1,298 ms** | Latest run (`task-507`); prior runs `1,294-1,301 ms` |
+| Browser Web Worker parse + detect + virtualized render | **1,294 ms** | Latest run (`task-572`); prior runs `1,294-1,301 ms` |
 | Backend `POST /api/v1/inspect` | **6,064.48 ms** | After `pii.py` fast-path guards (prior run: `6,450.75 ms`) |
 | Backend `POST /api/v1/transform` (8 steps) | **61,806.06 ms** | Prior run: `62,225.59 ms`; `rows_before=100000`, `rows_after=99000`, `removed=1000`, `cells_changed=443675` |
 

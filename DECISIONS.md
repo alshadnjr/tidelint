@@ -49,3 +49,8 @@ Running log of key decisions for **Tidelint**, newest phase appended below each 
 ## D-010 - Phase 9: Playwright Workaround & `react-router-dom` v6 Advisory
 - **Date:** 2026-12-22
 - **Decision:** Used an isolated Playwright + `axe-playwright-python` environment (`/tmp/tidelint_pw`) with cached Chromium after the IDE browser subagent failed to locate `DevToolsActivePort`. Documented the 2 `npm audit --omit=dev` advisories in `react-router`/`react-router-dom` v6 rather than forcing an unverified major upgrade to v7 during QA freeze.
+
+## D-011 - Phase 9 Follow-up: High-Visibility Sky Blue Band Palette
+- **Date:** 2026-12-22
+- **Decision:** Updated light and dark theme tokens so solid sky blue (`#38BDF8` / `#7DD3FC`) and white are clearly visible in the first screen (app header bar, landing hero band, left problems pane header, active problem card, active filter/tab states, and primary buttons with `#0B2033` text and `1px solid #0B2033` border, hover `#0EA5E9`). Kept `#0369A1` for links/focus rings on light surfaces (never sky blue text on white), `#0B2033` for focus rings inside sky bands, `#E0F2FE`/`#075985` for chips/selected rows, and zero gradients or shadows.
+- **Verification:** `scripts/check_contrast.py` **42/42 PASS** (`#0B2033` on `#38BDF8` = **7.73:1**, on `#7DD3FC` = **9.93:1**, on `#0EA5E9` = **5.97:1**); Playwright + `axe-core` **0 serious/critical** across all 11 views; 14/14 flows passed; 100k browser parse+detect+render **1,294 ms**.

@@ -6,7 +6,7 @@
 
 ## 1. Color Tokens & Verified WCAG 2.2 AA Contrast
 
-Programmatically verified with [`scripts/check_contrast.py`](scripts/check_contrast.py) (30/30 checks pass).
+Programmatically verified with [`scripts/check_contrast.py`](scripts/check_contrast.py) (42/42 checks pass).
 
 ### Light Theme (default)
 | Token | Hex | Role | Verified Ratio |
@@ -15,16 +15,20 @@ Programmatically verified with [`scripts/check_contrast.py`](scripts/check_contr
 | `--tl-surface` | `#FFFFFF` | Raised cards, panes, modals | Body `#0B2033` → **16.55:1** |
 | `--tl-border` | `#BAE6FD` | 1px hairline layout borders (`sky-200`) | Decorative divider |
 | `--tl-border-input` | `#5E86A3` | Form input/control boundaries (WCAG 1.4.11) | **3.88:1** on `#FFFFFF` |
-| `--tl-text` | `#0B2033` | Primary body & display text | **16.55:1** on `#FFFFFF` |
+| `--tl-text` | `#0B2033` | Primary body, display text, text on sky bands | **16.55:1** on `#FFFFFF` |
 | `--tl-text-muted` | `#4A6176` | Secondary labels, helper copy | **6.04:1** bg / **6.44:1** surface |
-| `--tl-accent` | `#0369A1` | Primary buttons, links, focus rings (`sky-700`) | `#FFFFFF` text → **5.93:1**; link **5.57:1** bg |
-| `--tl-chip-bg` | `#E0F2FE` | Chips, selected rows (`sky-100`) | `#075985` (`sky-800`) text → **6.59:1** |
+| `--tl-accent` | `#0369A1` | Links and focus rings on white/sky-50 (`sky-700`) | **5.57:1** bg / **5.93:1** surface |
+| `--tl-btn-bg` / `-hover` | `#38BDF8` / `#0EA5E9` | Primary buttons w/ `#0B2033` text & 1px `#0B2033` border | **7.73:1** rest / **5.97:1** hover |
+| `--tl-band` | `#38BDF8` | Solid sky-blue band (app header bar, active selections) | `#0B2033` text → **7.73:1** |
+| `--tl-band-soft` | `#7DD3FC` | Solid sky-300 band (landing hero, problems pane header, active problem card) | `#0B2033` text → **9.93:1**; `#14334C` lead → **7.83:1** |
+| `--tl-chip-bg` | `#E0F2FE` | Chips, selected grid rows (`sky-100`) | `#075985` (`sky-800`) text → **6.59:1** |
 | `--tl-chip-text` | `#075985` | Text inside sky chips/selected rows | **6.59:1** on `#E0F2FE` |
-| `--tl-deco-1` / `-2` | `#38BDF8` / `#0EA5E9` | Decoration & large geometric shapes **only** | **Never used for text** |
 | `--tl-ok-fg` / `-bg` | `#166534` / `#ECFDF5` | Valid / fixed / success (always w/ icon + label) | **6.77:1** |
 | `--tl-warn-fg` / `-bg` | `#92400E` / `#FFFBEB` | Warning / duplicate / normalize | **6.84:1** |
 | `--tl-err-fg` / `-bg` | `#991B1B` / `#FEF2F2` | Error / invalid / formula risk / PII | **7.60:1** |
 | `--tl-info-fg` / `-bg` | `#075985` / `#E0F2FE` | Informational / sample-data badge | **6.59:1** |
+
+*Rule:* **Never** use sky blue (`#38BDF8`, `#7DD3FC`, `#0EA5E9`) as text color on white (`2.14:1`, `1.67:1`, `2.77:1`). Inside sky bands, `:focus-visible` uses `#0B2033` (**7.73:1** on `#38BDF8`).
 
 ### Dark Theme (`[data-theme="dark"]`)
 | Token | Hex | Role | Verified Ratio |
@@ -35,13 +39,15 @@ Programmatically verified with [`scripts/check_contrast.py`](scripts/check_contr
 | `--tl-border-input` | `#4F6F8A` | Form input/control boundaries | **3.06:1** on `#112231` |
 | `--tl-text` | `#E6F1F8` | Primary body & display text | **14.11:1** on `#112231` |
 | `--tl-text-muted` | `#93ACC2` | Secondary text (adjusted to exceed 4.5:1) | **7.76:1** bg / **6.88:1** surface |
-| `--tl-accent` | `#38BDF8` | Primary buttons (`#0B1620` text), links, focus | `#0B1620` text → **8.53:1**; link **7.56:1** surface |
-| `--tl-chip-bg` / `-text` | `#12324A` / `#BAE6FD` | Chips, selected rows | **10.01:1** |
+| `--tl-accent` | `#38BDF8` | Links and focus rings on dark bg | **8.53:1** bg / **7.56:1** surface |
+| `--tl-btn-bg` / `-hover` | `#38BDF8` / `#0EA5E9` | Primary buttons w/ `#0B2033` text & 1px `#0B2033` border | **7.73:1** rest / **5.97:1** hover |
+| `--tl-band` / `-soft` | `#38BDF8` | App header, hero, problems header & active states | `#0B2033` text → **7.73:1** |
+| `--tl-chip-bg` / `-text` | `#12324A` / `#BAE6FD` | Chips, selected grid rows | **10.01:1** |
 | `--tl-ok-fg` / `-bg` | `#86EFAC` / `#0E2A1E` | Success | **10.93:1** |
 | `--tl-warn-fg` / `-bg` | `#FCD34D` / `#2B210B` | Warning | **10.99:1** |
 | `--tl-err-fg` / `-bg` | `#FCA5A5` / `#2F1418` | Error / PII | **8.97:1** |
 
-*Rule:* Zero gradients (`linear-gradient`/`radial-gradient`), zero shadows (`box-shadow`/`drop-shadow`), zero rainbow palettes. Depth comes solely from `--tl-bg` vs `--tl-surface` tone steps and `1px` borders. Focus rings use `outline: 2px solid var(--tl-accent); outline-offset: 2px`.
+*Rule:* Zero gradients (`linear-gradient`/`radial-gradient`), zero shadows (`box-shadow`/`drop-shadow`), zero rainbow palettes. Depth comes solely from `--tl-bg` vs `--tl-surface` vs solid sky bands and `1px` borders. Focus rings use `outline: 2px solid var(--tl-accent); outline-offset: 2px` on base surfaces and `outline: 2px solid #0B2033` inside sky bands.
 
 ---
 

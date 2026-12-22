@@ -27,9 +27,9 @@ Act as a principal product designer, design systems architect, and staff fronten
   - Never put file contents in URLs, logs, or analytics. Zero third-party trackers or CDNs.
 
 ## House standard
-- **Palette (sky blue & white, calm and flat — zero rainbow, zero gradients, zero shadows):**
-  - Light: bg `#F0F9FF` (`sky-50`), surface `#FFFFFF`, border `#BAE6FD` (`sky-200`, 1px), body `#0B2033`, muted `#4A6176`, accent `#0369A1` (`sky-700`) with white text, chip/selected bg `#E0F2FE` (`sky-100`) with `#075985` (`sky-800`) text. Decorative only (never text): `#38BDF8`, `#0EA5E9`.
-  - Dark: bg `#0B1620`, surface `#112231`, border `#1F3548`, body `#E6F1F8`, muted `#9AB0C4` (WCAG-verified!), accent `#38BDF8` with `#0B1620` dark text on buttons.
+- **Palette (sky blue & white, clearly visible in first screen, calm and flat — zero rainbow, zero gradients, zero shadows):**
+  - Light: bg `#F0F9FF` (`sky-50`), surface `#FFFFFF`, border `#BAE6FD` (`sky-200`, 1px), body `#0B2033`, muted `#4A6176`. Solid sky blue bands (`#38BDF8` app header bar & active states; `#7DD3FC` landing hero & problems pane header) with `#0B2033` deep navy text (7.73:1 / 9.93:1). Primary buttons `#38BDF8` with `#0B2033` text and `1px solid #0B2033` border, hover `#0EA5E9` (5.97:1). Links & focus rings on white/sky-50 use `#0369A1` (`sky-700`); focus rings inside sky bands use `#0B2033`. Chips/selected grid rows `#E0F2FE` (`sky-100`) with `#075985` (`sky-800`) text. **Never** use sky blue as text color on white.
+  - Dark: bg `#0B1620`, surface `#112231`, border `#1F3548`, body `#E6F1F8`, muted `#93ACC2` (WCAG-verified), links/focus `#38BDF8`, primary buttons and sky bands `#38BDF8` with `#0B2033` navy text (hover `#0EA5E9`).
   - Status colors are muted and **always** paired with a Phosphor icon AND a text label (never color alone).
 - **Typography:** IBM Plex Sans (UI) & IBM Plex Mono (IDs, counts, sizes, timestamps, code/curl), bundled locally offline. Scale: `12, 14, 16, 20, 28, 44` px. Tight tracking on display (`-0.025em` to `-0.03em`).
 - **Icons:** Phosphor Icons (`@phosphor-icons/react`, MIT).

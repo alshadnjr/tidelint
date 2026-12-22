@@ -698,9 +698,9 @@ export function WorkspacePage({
             onClick={() => setMobileTab(t)}
             className="flex-1 py-2 text-xs font-medium capitalize cursor-pointer"
             style={{
-              backgroundColor: mobileTab === t ? "var(--tl-chip-bg)" : "var(--tl-surface)",
-              color: mobileTab === t ? "var(--tl-chip-text)" : "var(--tl-text-muted)",
-              border: `1px solid ${mobileTab === t ? "var(--tl-accent)" : "var(--tl-border)"}`,
+              backgroundColor: mobileTab === t ? "var(--tl-band)" : "var(--tl-surface)",
+              color: mobileTab === t ? "var(--tl-on-band)" : "var(--tl-text-muted)",
+              border: `1px solid ${mobileTab === t ? "var(--tl-band-border)" : "var(--tl-border)"}`,
               borderRadius: 4,
             }}
           >
@@ -713,21 +713,30 @@ export function WorkspacePage({
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-[260px_1fr_320px] gap-0 mt-2 lg:mt-0">
         {/* Left: Faceted problems rail */}
         <aside
-          className={`${mobileTab === "problems" ? "block" : "hidden"} lg:block p-3 space-y-3 overflow-y-auto`}
+          className={`${mobileTab === "problems" ? "block" : "hidden"} lg:block overflow-y-auto`}
           style={{ backgroundColor: "var(--tl-surface)", borderRight: "1px solid var(--tl-border)", borderTop: "1px solid var(--tl-border)" }}
           aria-label="Detected problems"
         >
-          <div className="flex items-center justify-between">
-            <h2 className="font-mono text-xs font-medium uppercase tracking-wider" style={{ color: "var(--tl-text-muted)" }}>
+          <div
+            className="tl-band-soft flex items-center justify-between px-3 py-2.5"
+            style={{ borderBottom: "1px solid var(--tl-band-border)" }}
+          >
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--tl-on-band)" }}>
               Problems ({problems.length})
             </h2>
             {(severityFilter !== "all" || problemSearch) && (
-              <button type="button" onClick={() => { setSeverityFilter("all"); setProblemSearch(""); }} className="text-xs cursor-pointer" style={{ color: "var(--tl-accent)" }}>
+              <button
+                type="button"
+                onClick={() => { setSeverityFilter("all"); setProblemSearch(""); }}
+                className="text-xs font-medium px-2 py-0.5 cursor-pointer"
+                style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 2 }}
+              >
                 Reset
               </button>
             )}
           </div>
 
+          <div className="p-3 space-y-3">
           <input
             type="search"
             value={problemSearch}
@@ -744,11 +753,11 @@ export function WorkspacePage({
                 type="button"
                 onClick={() => setSeverityFilter(sev)}
                 aria-pressed={severityFilter === sev}
-                className="px-2 py-1 text-xs font-mono capitalize cursor-pointer"
+                className="px-2 py-1 text-xs font-mono font-medium capitalize cursor-pointer"
                 style={{
-                  backgroundColor: severityFilter === sev ? "var(--tl-chip-bg)" : "var(--tl-bg)",
-                  color: severityFilter === sev ? "var(--tl-chip-text)" : "var(--tl-text-muted)",
-                  border: `1px solid ${severityFilter === sev ? "var(--tl-accent)" : "var(--tl-border)"}`,
+                  backgroundColor: severityFilter === sev ? "var(--tl-band)" : "var(--tl-bg)",
+                  color: severityFilter === sev ? "var(--tl-on-band)" : "var(--tl-text-muted)",
+                  border: `1px solid ${severityFilter === sev ? "var(--tl-band-border)" : "var(--tl-border)"}`,
                   borderRadius: 2,
                 }}
               >
@@ -773,16 +782,16 @@ export function WorkspacePage({
                       onClick={() => { setSelectedProblemId(p.id); setMobileTab("fix"); }}
                       className="w-full text-left p-2.5 cursor-pointer space-y-1"
                       style={{
-                        backgroundColor: isActive ? "var(--tl-chip-bg)" : "var(--tl-bg)",
-                        border: `1px solid ${isActive ? "var(--tl-accent)" : "var(--tl-border)"}`,
+                        backgroundColor: isActive ? "var(--tl-band-soft)" : "var(--tl-bg)",
+                        border: `1px solid ${isActive ? "var(--tl-band-border)" : "var(--tl-border)"}`,
                         borderRadius: 4,
                       }}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-medium truncate" style={{ color: isActive ? "var(--tl-chip-text)" : "var(--tl-text)" }}>
+                        <span className="text-sm font-semibold truncate" style={{ color: isActive ? "var(--tl-on-band)" : "var(--tl-text)" }}>
                           {p.label}
                         </span>
-                        <span className="font-mono text-xs font-medium shrink-0" style={{ color: isActive ? "var(--tl-chip-text)" : "var(--tl-text-muted)" }}>
+                        <span className="font-mono text-xs font-semibold shrink-0" style={{ color: isActive ? "var(--tl-on-band)" : "var(--tl-text-muted)" }}>
                           {p.count.toLocaleString()}
                         </span>
                       </div>
@@ -793,6 +802,7 @@ export function WorkspacePage({
               })}
             </ul>
           )}
+          </div>
         </aside>
 
         {/* Center: Virtualized data grid */}

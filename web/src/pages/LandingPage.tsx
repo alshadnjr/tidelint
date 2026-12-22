@@ -51,29 +51,44 @@ export function LandingPage({ onTrySample }: { onTrySample: () => void }) {
   };
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 md:px-8 py-12 md:py-16 space-y-16">
-      {/* Hero */}
-      <section className="tl-reveal max-w-3xl space-y-5">
-        <StatusBadge tone="info" label="Self-hosted · Zero telemetry · CSV, Excel, JSON" />
-        <h1
-          className="font-bold tracking-tight"
-          style={{ fontSize: "clamp(32px, 5vw, 44px)", lineHeight: 1.08, letterSpacing: "-0.03em" }}
-        >
-          Clean messy spreadsheets in seconds, safely.
-        </h1>
-        <p className="text-base md:text-[17px] leading-relaxed" style={{ color: "var(--tl-text-muted)", maxWidth: "62ch" }}>
-          Upload a CSV, Excel, or JSON file. Tidelint surfaces duplicates, mixed dates, formula risks, and personal data, lets you preview every change before clicking apply, and ships with a stateless OpenAPI REST API.
-        </p>
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Link to="/app" className="tl-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm">
-            <span>Open toolbox</span>
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
-          </Link>
-          <button type="button" onClick={onTrySample} className="tl-btn-secondary inline-flex items-center gap-2 px-5 py-2.5 text-sm cursor-pointer">
-            <span>Try a sample file</span>
-          </button>
+    <div>
+      {/* Full-bleed solid sky-blue hero band */}
+      <section
+        className="tl-band-soft w-full"
+        style={{ borderBottom: "1px solid var(--tl-band-border)" }}
+      >
+        <div className="tl-reveal mx-auto max-w-[1200px] px-4 md:px-8 py-12 md:py-16">
+          <div className="max-w-3xl space-y-5">
+            <span
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium"
+              style={{ backgroundColor: "#FFFFFF", color: "#0B2033", border: "1px solid #0B2033", borderRadius: 2 }}
+            >
+              <ShieldCheck size={13} weight="bold" aria-hidden="true" />
+              <span>Self-hosted · Zero telemetry · CSV, Excel, JSON</span>
+            </span>
+            <h1
+              className="font-bold tracking-tight"
+              style={{ fontSize: "clamp(32px, 5vw, 44px)", lineHeight: 1.08, letterSpacing: "-0.03em", color: "var(--tl-on-band)" }}
+            >
+              Clean messy spreadsheets in seconds, safely.
+            </h1>
+            <p className="text-base md:text-[17px] leading-relaxed" style={{ color: "var(--tl-on-band-muted)", maxWidth: "62ch" }}>
+              Upload a CSV, Excel, or JSON file. Tidelint surfaces duplicates, mixed dates, formula risks, and personal data, lets you preview every change before clicking apply, and ships with a stateless OpenAPI REST API.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link to="/app" className="tl-btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm">
+                <span>Open toolbox</span>
+                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              </Link>
+              <button type="button" onClick={onTrySample} className="tl-btn-on-band inline-flex items-center gap-2 px-5 py-2.5 text-sm cursor-pointer">
+                <span>Try a sample file</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-[1200px] px-4 md:px-8 py-10 md:py-14 space-y-16">
 
       {/* Live interactive before/after demo using the real VirtualDataGrid */}
       <section className="tl-reveal space-y-3" aria-label="Interactive before and after preview">
@@ -108,10 +123,10 @@ export function LandingPage({ onTrySample }: { onTrySample: () => void }) {
                 type="button"
                 onClick={() => setShowAfter(true)}
                 aria-pressed={showAfter}
-                className="px-3 py-1.5 text-xs font-medium cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold cursor-pointer"
                 style={{
-                  backgroundColor: showAfter ? "var(--tl-accent)" : "var(--tl-surface)",
-                  color: showAfter ? "var(--tl-on-accent)" : "var(--tl-text-muted)",
+                  backgroundColor: showAfter ? "var(--tl-btn-bg)" : "var(--tl-surface)",
+                  color: showAfter ? "var(--tl-btn-fg)" : "var(--tl-text-muted)",
                   borderLeft: "1px solid var(--tl-border-input)",
                 }}
               >
@@ -236,6 +251,7 @@ export function LandingPage({ onTrySample }: { onTrySample: () => void }) {
           </a>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
