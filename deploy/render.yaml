@@ -1,0 +1,16 @@
+# One-click Render blueprint
+services:
+  - type: web
+    name: tidelint
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: TIDELINT_HOST
+        value: "0.0.0.0"
+      - key: TIDELINT_MAX_UPLOAD_MB
+        value: "100"
+      - key: TIDELINT_LOG_LEVEL
+        value: "INFO"
+      - key: TIDELINT_DEMO_MODE
+        value: "true"

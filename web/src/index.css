@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+:root,
+[data-theme="light"] {
+  --tl-bg: #f0f9ff;
+  --tl-surface: #ffffff;
+  --tl-surface-subtle: #e8f5fe;
+  --tl-border: #bae6fd;
+  --tl-border-input: #5e86a3;
+  --tl-text: #0b2033;
+  --tl-text-muted: #4a6176;
+  --tl-accent: #0369a1;
+  --tl-on-accent: #ffffff;
+  --tl-chip-bg: #e0f2fe;
+  --tl-chip-text: #075985;
+  --tl-deco-1: #38bdf8;
+  --tl-deco-2: #0ea5e9;
+  --tl-ok-fg: #166534;
+  --tl-ok-bg: #ecfdf5;
+  --tl-ok-bd: #86efac;
+  --tl-warn-fg: #92400e;
+  --tl-warn-bg: #fffbeb;
+  --tl-warn-bd: #fcd34d;
+  --tl-err-fg: #991b1b;
+  --tl-err-bg: #fef2f2;
+  --tl-err-bd: #fca5a5;
+  --tl-info-fg: #075985;
+  --tl-info-bg: #e0f2fe;
+  --tl-info-bd: #7dd3fc;
+  --tl-changed-bg: #e0f2fe;
+  --tl-problem-cell-bg: #fef2f2;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --tl-bg: #0b1620;
+  --tl-surface: #112231;
+  --tl-surface-subtle: #0e1d2a;
+  --tl-border: #1f3548;
+  --tl-border-input: #4f6f8a;
+  --tl-text: #e6f1f8;
+  --tl-text-muted: #93acc2;
+  --tl-accent: #38bdf8;
+  --tl-on-accent: #0b1620;
+  --tl-chip-bg: #12324a;
+  --tl-chip-text: #bae6fd;
+  --tl-deco-1: #38bdf8;
+  --tl-deco-2: #0ea5e9;
+  --tl-ok-fg: #86efac;
+  --tl-ok-bg: #0e2a1e;
+  --tl-ok-bd: #1f5c3f;
+  --tl-warn-fg: #fcd34d;
+  --tl-warn-bg: #2b210b;
+  --tl-warn-bd: #6b4e16;
+  --tl-err-fg: #fca5a5;
+  --tl-err-bg: #2f1418;
+  --tl-err-bd: #7a2e38;
+  --tl-info-fg: #bae6fd;
+  --tl-info-bg: #12324a;
+  --tl-info-bd: #1e4d6e;
+  --tl-changed-bg: #12324a;
+  --tl-problem-cell-bg: #2f1418;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--tl-bg);
+    color: var(--tl-text);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tl-accent);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .tl-card {
+    background-color: var(--tl-surface);
+    border: 1px solid var(--tl-border);
+    border-radius: 4px;
+  }
+
+  .tl-input {
+    background-color: var(--tl-surface);
+    border: 1px solid var(--tl-border-input);
+    color: var(--tl-text);
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+}
+
+.tl-input::placeholder {
+  color: var(--tl-text-muted);
+}
+
+.tl-btn-primary {
+  background-color: var(--tl-accent);
+  color: var(--tl-on-accent);
+  border: 1px solid var(--tl-accent);
+  border-radius: 4px;
+  font-weight: 500;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tl-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.tl-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.tl-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tl-btn-secondary {
+  background-color: var(--tl-surface);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-border-input);
+  border-radius: 4px;
+  font-weight: 500;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tl-btn-secondary:hover:not(:disabled) {
+  background-color: var(--tl-chip-bg);
+  color: var(--tl-chip-text);
+}
+
+.tl-btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.tl-cell-problem {
+  background-color: var(--tl-problem-cell-bg);
+  border-bottom: 2px dotted var(--tl-err-fg);
+}
+
+.tl-cell-warn {
+  background-color: var(--tl-warn-bg);
+  border-bottom: 2px dashed var(--tl-warn-fg);
+}
+
+.tl-cell-changed {
+  background-color: var(--tl-changed-bg);
+  border-left: 2px solid var(--tl-accent);
+}
+
+.tl-reveal {
+  animation: tlReveal 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes tlReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tl-progress-bar {
+  position: relative;
+  height: 3px;
+  background-color: var(--tl-chip-bg);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.tl-progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 35%;
+  background-color: var(--tl-accent);
+  animation: tlSlide 1s ease-in-out infinite;
+}
+
+@keyframes tlSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

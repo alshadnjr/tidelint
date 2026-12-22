@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tidelint
+description: Self-hosted data toolbox for cleaning, deduplicating, validating, converting, and masking CSV, Excel, and JSON files.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

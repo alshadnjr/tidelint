@@ -27,3 +27,25 @@ Running log of key decisions for **Tidelint**, newest phase appended below each 
 - **Date:** 2026-12-22
 - **Decision:** The backend processes uploads purely in memory / short-lived request scope and never writes uploaded file contents to disk by default (no database required for MVP). Recipes are stored in memory or exported/imported as portable JSON files (optional local JSON dir when explicitly configured via `TIDELINT_RECIPES_DIR`). Logs record only metadata (request id, route, status, row count, duration ms), never file contents or filenames containing user data.
 - **UI Honesty Line:** `"Processed on this server, never stored. In-browser previews parse locally in a Web Worker."` (matching actual architecture: local client-side parsing for instant preview/sample demo + stateless backend API for heavy transforms/conversion/recipes/curl).
+
+## D-006 - Phase 6: Frontend Stack & Offline Assets
+- **Date:** 2026-12-22
+- **Decision:** Build `web/` with React 18, TypeScript strict, Vite 6, Tailwind CSS v4, TanStack Table v8 + TanStack Virtual v3, Phosphor Icons, and locally bundled `@fontsource/ibm-plex-sans` + `@fontsource/ibm-plex-mono` (zero external font/CDN requests). Parse files in a dedicated Web Worker (`web/src/workers/dataWorker.ts`) for instant previews and smooth 100k-row scrolling.
+- **Why:** Verified permissive licenses (MIT, Apache-2.0, OFL-1.1), completely offline bundle, and smooth 100,000-row virtualized grid in browser memory.
+
+## D-007 - Phase 6/9: Demo Scope for `normalize_booleans`
+- **Date:** 2026-12-22
+- **Decision:** Scoped `normalize_booleans` in the landing-page demo (`web/src/pages/LandingPage.tsx`) to `{ columns: ["active"] }` so numeric `amount_due` values like `0` remain `"0"` instead of becoming `"false"`.
+- **Note for v0.2:** `builtin-finance-prep` in `backend/tidelint/samples.py` still calls `normalize_booleans` with empty `params={}`, which should be tightened to auto-skip numeric/currency columns or require column selection.
+
+## D-008 - Phase 6/9: Conservative Masked-Token & Phone Detection
+- **Date:** 2026-12-22
+- **Decision:** Skip already-masked tokens (`***`, `[REDACTED:`, `hash:`) during `invalid_email` detection in both `web/src/lib/engine.ts` and `backend/tidelint/detector.py`. Keep leading `+` phone strings flagged as spreadsheet formula risks when exporting unneutralized CSVs.
+
+## D-009 - Phase 7: Open-Core & No-License Baseline
+- **Date:** 2026-12-22
+- **Decision:** Added Docker, Compose, Helm chart, Render/Fly templates, CI workflow, `.env.example`, `FUNDING.yml`, `SECURITY.md`, `CONTRIBUTING.md`, `COMMERCIAL.md`, `PITCH.md`, `ROADMAP.md`, and `docs/good-first-issues.md`. Intentionally kept **no license file** in the repository per Phase 2 instructions.
+
+## D-010 - Phase 9: Playwright Workaround & `react-router-dom` v6 Advisory
+- **Date:** 2026-12-22
+- **Decision:** Used an isolated Playwright + `axe-playwright-python` environment (`/tmp/tidelint_pw`) with cached Chromium after the IDE browser subagent failed to locate `DevToolsActivePort`. Documented the 2 `npm audit --omit=dev` advisories in `react-router`/`react-router-dom` v6 rather than forcing an unverified major upgrade to v7 during QA freeze.
