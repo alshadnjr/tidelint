@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "./tokens.css";
+
+/* Map CSS variables into Tailwind v4 design tokens.
+ * Default Tailwind color palettes remain unused across source files.
+ */
+@theme inline {
+  --color-bg-page: var(--bg-page);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-on-brand: var(--text-on-brand);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-err-fg: var(--err-fg);
+  --color-err-bg: var(--err-bg);
+  --color-err-bd: var(--err-bd);
+  --color-warn-fg: var(--warn-fg);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-bd: var(--warn-bd);
+  --color-ok-fg: var(--ok-fg);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-bd: var(--ok-bd);
+  --color-info-fg: var(--info-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-bd: var(--info-bd);
+  --color-backdrop: var(--backdrop);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .tl-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .tl-input {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-control);
+    color: var(--text);
+    border-radius: 2px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .tl-input:focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 1px;
+  }
+
+  .tl-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .tl-band {
+    background-color: var(--brand);
+    color: var(--text-on-brand);
+  }
+
+  .tl-band :focus-visible,
+  .tl-band-soft :focus-visible {
+    outline: 2px solid var(--text-on-brand);
+    outline-offset: 2px;
+  }
+
+  .tl-band-soft {
+    background-color: var(--brand-soft);
+    color: var(--text-on-brand);
+  }
+
+  .tl-pane-header {
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tl-selected {
+    background-color: var(--brand-soft);
+    color: var(--text-on-brand);
+    border: 1px solid var(--text-on-brand);
+    border-bottom: 2px solid var(--text-on-brand);
+  }
+
+  .tl-btn-primary {
+    background-color: var(--brand);
+    color: var(--text-on-brand);
+    border: 1px solid var(--btn-primary-border);
+    border-radius: 4px;
+    font-weight: 600;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .tl-btn-primary:hover:not(:disabled),
+  .tl-btn-primary:active:not(:disabled) {
+    background-color: var(--brand-strong);
+  }
+
+  .tl-btn-primary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .tl-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tl-btn-secondary {
+    background-color: var(--bg-surface);
+    color: var(--text);
+    border: 1px solid var(--border-control);
+    border-radius: 4px;
+    font-weight: 500;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .tl-btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    color: var(--text);
+  }
+
+  .tl-btn-secondary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  /* Approved exception: glass primary button ONLY on sky-blue bands (max 2/screen) */
+  .tl-btn-glass {
+    background-color: var(--bg-surface);
+    color: var(--text-on-brand);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    font-weight: 600;
+    transition: transform var(--motion-hover) ease-out, background-color var(--motion-hover) ease-out;
+  }
+
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .tl-btn-glass {
+      background-color: var(--glass-bg);
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      backdrop-filter: blur(var(--glass-blur));
+    }
+  }
+
+  .tl-btn-glass:hover:not(:disabled) {
+    background-color: var(--glass-bg-hover);
+    transform: translateY(-1px);
+  }
+
+  .tl-btn-glass:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: var(--motion-press);
+  }
+
+  .tl-btn-glass:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .tl-btn-ghost {
+    background-color: transparent;
+    color: var(--brand-ink);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color var(--motion-hover) ease-out;
+  }
+
+  .tl-btn-ghost:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+  }
+
+  .tl-btn-destructive {
+    background-color: var(--err-bg);
+    color: var(--err-fg);
+    border: 1px solid var(--err-bd);
+    border-radius: 4px;
+    font-weight: 500;
+    transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .tl-btn-destructive:hover:not(:disabled) {
+    opacity: 0.9;
+  }
+
+  /* Problem cell: icon + outline + dotted/dashed/diagonal border pattern (never color alone) */
+  .tl-cell-problem {
+    background-color: var(--err-bg);
+    color: var(--err-fg);
+    outline: 1px dashed var(--err-bd);
+    outline-offset: -2px;
+    border-bottom: 2px dotted var(--err-fg);
+  }
+
+  .tl-cell-warn {
+    background-color: var(--warn-bg);
+    color: var(--warn-fg);
+    outline: 1px dotted var(--warn-bd);
+    outline-offset: -2px;
+    border-bottom: 2px dashed var(--warn-fg);
+  }
+
+  .tl-cell-changed {
+    background-color: var(--bg-subtle);
+    border-left: 2px solid var(--brand-ink);
+  }
+
+  .tl-modal-backdrop {
+    background-color: var(--backdrop);
+  }
+
+  .tl-code-block {
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .tl-footer {
+    background-color: var(--bg-subtle);
+    color: var(--text);
+    border-top: 2px solid var(--brand);
+  }
+
+  .tl-reveal {
+    animation: tlReveal var(--motion-reveal) cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .tl-progress-bar {
+    position: relative;
+    height: 3px;
+    background-color: var(--bg-subtle);
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .tl-progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 35%;
+    background-color: var(--brand);
+    animation: tlSlide 1s ease-in-out infinite;
+  }
+
+  .tl-skeleton {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+}
+
+@keyframes tlReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tlSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(320%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .tl-btn-glass:hover:not(:disabled),
+  .tl-btn-glass:active:not(:disabled),
+  .tl-btn-primary:active:not(:disabled),
+  .tl-btn-secondary:active:not(:disabled) {
+    transform: none !important;
+  }
+}

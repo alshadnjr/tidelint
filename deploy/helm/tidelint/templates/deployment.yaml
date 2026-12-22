@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-tidelint
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-tidelint
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-tidelint
+    spec:
+      containers:
+        - name: tidelint
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: TIDELINT_MAX_UPLOAD_MB
+              value: {{ .Values.env.TIDELINT_MAX_UPLOAD_MB | quote }}
+            - name: TIDELINT_LOG_LEVEL
+              value: {{ .Values.env.TIDELINT_LOG_LEVEL | quote }}
+            - name: TIDELINT_DEMO_MODE
+              value: {{ .Values.env.TIDELINT_DEMO_MODE | quote }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-tidelint
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 8000
+  selector:
+    app: {{ .Release.Name }}-tidelint

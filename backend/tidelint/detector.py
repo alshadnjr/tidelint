@@ -351,6 +351,8 @@ def detect_problems(table: TableData) -> list[ProblemGroup]:
             v = row[ci].strip()
             if not v or v.lower() in _NULL_SENTINELS:
                 continue
+            if "***" in v or v.startswith(("[REDACTED:", "hash:")):
+                continue
             if not EMAIL_RE.fullmatch(v):
                 col_hits += 1
                 if len(bad_email_samples) < _MAX_SAMPLES:
